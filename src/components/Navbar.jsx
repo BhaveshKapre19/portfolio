@@ -16,7 +16,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
       const sections = navLinks
-        .filter((link) => !link.external)
+        .filter((link) => link.href && !link.external)
         .map((link) => link.href.slice(1));
       for (const section of sections.reverse()) {
         const el = document.getElementById(section);
@@ -51,23 +51,22 @@ export default function Navbar() {
       transition={{ duration: 0.5, ease: 'easeOut' }}
     >
       <div className="section-container">
-        <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? 'h-16' : 'h-20'}`}>
+        <div className={`flex items-center justify-between transition-[height] duration-300 ${scrolled ? 'h-16' : 'h-20'}`}>
           {/* Logo & Brand */}
           <button
             onClick={() => handleNavClick('#home')}
-            className="group flex items-center gap-3 text-left focus:outline-none shrink-0"
+            className="group flex items-center gap-3 text-left shrink-0 rounded-xl"
             aria-label="Bhavesh Kapre Home"
           >
             <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/30 bg-canvas-subtle text-sm font-bold text-blue-400 transition-colors group-hover:border-blue-400/70 shadow-xs">
               BK
-              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-blue-400 ring-2 ring-slate-900" />
             </div>
             <div className="hidden sm:block">
               <span className="font-display block text-sm font-bold tracking-tight text-white group-hover:text-blue-300 transition-colors">
                 Bhavesh Kapre
               </span>
-              <span className="block text-xs uppercase tracking-wide text-slate-400 font-medium">
-                Backend &amp; Cloud Engineer
+              <span className="block text-xs text-slate-400 font-medium">
+                Backend &amp; Full-Stack Developer
               </span>
             </div>
           </button>
@@ -75,6 +74,17 @@ export default function Navbar() {
           {/* Desktop Navigation Links — Streamlined & Uncongested */}
           <nav className="hidden items-center gap-1 rounded-full border border-subtle bg-canvas-subtle/80 p-1 backdrop-blur-md lg:flex" aria-label="Main Navigation">
             {navLinks.map((link) => {
+              if (link.to) {
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white hover:bg-surface-elevated/50 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                );
+              }
               if (link.external) {
                 return (
                   <a
@@ -181,6 +191,18 @@ export default function Navbar() {
           >
             <div className="flex flex-col space-y-1">
               {navLinks.map((link) => {
+                if (link.to) {
+                  return (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-surface-elevated hover:text-white transition-colors"
+                    >
+                      <span>{link.label}</span>
+                    </Link>
+                  );
+                }
                 if (link.external) {
                   return (
                     <a

@@ -18,10 +18,14 @@ export default function Footer() {
             <div className="flex items-center gap-2">
               <span className="font-display text-sm font-bold text-white tracking-tight">Bhavesh Kapre</span>
               <span className="text-slate-600">/</span>
-              <span className="text-xs font-medium text-blue-400">Backend &amp; Cloud Engineer</span>
+              <span className="text-xs font-medium text-blue-400">Backend &amp; Full-Stack Developer</span>
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-3 text-slate-400 text-xs">
-              <span>React 19, Tailwind CSS v4, Vite.</span>
+              <span>bhaveshkapre.in</span>
+              <span className="text-slate-600">/</span>
+              <Link to="/resume" className="text-slate-400 hover:text-white transition-colors">
+                Resume
+              </Link>
               <span className="text-slate-600">/</span>
               <Link to="/sitemap" className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors">
                 <Compass size={12} className="text-blue-400" />

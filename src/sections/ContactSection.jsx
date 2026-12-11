@@ -10,6 +10,7 @@ import {
   MessageSquare,
   Copy,
   Check,
+  CheckCircle2,
   BookOpen,
   ExternalLink,
 } from 'lucide-react';
@@ -27,7 +28,7 @@ export default function ContactSection() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm();
+  } = useForm({ mode: 'onBlur' });
 
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text);
@@ -62,14 +63,14 @@ export default function ContactSection() {
             <span>Direct Channels</span>
           </div>
           <h2 className="section-title">
-            Let's discuss backend, desktop ERP, or cloud engineering roles.
+            Let's discuss backend, full-stack, or cloud engineering roles.
           </h2>
           <p className="section-subtitle">
-            I am actively interviewing and open to full-time Software Engineer (Backend / Full-Stack / Cloud) opportunities.
+            Available immediately for full-time Software Engineer (Python/Django Backend, Full-Stack React/Next.js, or Cloud) positions.
           </p>
         </motion.div>
 
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           {/* Left Column: Direct Contact & Status */}
           <motion.div
             className="space-y-5"
@@ -79,18 +80,15 @@ export default function ContactSection() {
           >
             {/* Status Card */}
             <div className="bento-card p-6">
-              <div className="flex items-center gap-2 text-blue-400 text-xs font-semibold uppercase tracking-wide mb-2" role="status">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-400" />
-                </span>
+              <div className="flex items-center gap-2 text-blue-400 text-xs font-semibold mb-2" role="status">
+                <CheckCircle2 size={15} className="text-blue-400 shrink-0" />
                 <span>Immediate Full-Time Availability</span>
               </div>
               <h3 className="font-display text-xl font-bold text-white">
-                Ready for Engineering Impact
+                Available for full-time roles
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300 font-normal">
-                Open to Remote, Hybrid, or On-site positions in India. Specializing in Python / Django / DRF backend development, desktop ERP clients (Tauri / Tkinter), and AWS cloud architectures.
+                Open to remote, hybrid, or on-site roles in India. Working with Python, Django REST Framework, React, Next.js, Tauri desktop apps, and AWS.
               </p>
             </div>
 
@@ -110,11 +108,12 @@ export default function ContactSection() {
                     <Mail size={16} />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase text-slate-400 font-medium">Email Address</p>
+                    <p className="text-xs text-slate-400 font-medium">Email</p>
                     <p className="text-sm font-semibold text-white">{personalInfo.email}</p>
                   </div>
                 </a>
                 <button
+                  type="button"
                   onClick={() => handleCopy(personalInfo.email, 'email')}
                   className="p-2 text-slate-400 hover:text-white rounded-lg border border-subtle bg-terminal-subtle transition-colors"
                   aria-label="Copy Email"
@@ -129,7 +128,7 @@ export default function ContactSection() {
                   <MapPin size={16} />
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase text-slate-400 font-medium">Location</p>
+                  <p className="text-xs text-slate-400 font-medium">Location</p>
                   <p className="text-sm font-semibold text-white">{personalInfo.location}</p>
                 </div>
               </div>
@@ -146,7 +145,7 @@ export default function ContactSection() {
                     <BookOpen size={16} />
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase text-slate-400 font-medium">Technical Blog</p>
+                    <p className="text-xs text-slate-400 font-medium">Technical Blog</p>
                     <p className="text-sm font-semibold text-white flex items-center gap-1.5">
                       <span>{personalInfo.blogDisplay || 'blog.bhaveshkapre.in'}</span>
                       <ExternalLink size={12} className="text-slate-400" />
@@ -216,43 +215,64 @@ export default function ContactSection() {
             </p>
 
             {formSent && (
-              <div className="mt-4 rounded-xl border border-blue-500/30 bg-blue-950/40 p-4 text-xs font-semibold text-blue-200 flex items-center gap-2">
+              <div role="status" className="mt-4 rounded-xl border border-blue-500/30 bg-blue-950/40 p-4 text-xs font-semibold text-blue-200 flex items-center gap-2">
                 <Check size={16} />
-                <span>Your default email client opened with the pre-filled message!</span>
+                <span>Your default email client opened with the pre-filled message.</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="name" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Your Name *
+                    Your Name <span aria-hidden="true">*</span>
                   </label>
                   <input
                     id="name"
                     type="text"
+                    autoComplete="name"
+                    enterKeyHint="next"
+                    required
+                    aria-invalid={errors.name ? 'true' : undefined}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     {...register('name', { required: 'Name is required' })}
                     placeholder="e.g. Rahul Sharma"
-                    className="w-full rounded-xl border border-subtle bg-canvas-subtle px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 focus:outline-none transition-colors"
+                    className="w-full rounded-xl border border-subtle bg-canvas-subtle px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 transition-colors"
                   />
-                  {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name.message}</p>}
+                  {errors.name && (
+                    <p id="contact-name-error" className="mt-1 text-xs text-rose-400">
+                      {errors.name.message}
+                    </p>
+                  )}
                 </div>
 
                 <div>
                   <label htmlFor="email" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Your Email *
+                    Your Email <span aria-hidden="true">*</span>
                   </label>
                   <input
                     id="email"
                     type="email"
+                    autoComplete="email"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    required
+                    aria-invalid={errors.email ? 'true' : undefined}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     {...register('email', {
                       required: 'Email is required',
                       pattern: { value: /^\S+@\S+$/i, message: 'Valid email required' },
                     })}
                     placeholder="e.g. rahul@company.com"
-                    className="w-full rounded-xl border border-subtle bg-canvas-subtle px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 focus:outline-none transition-colors"
+                    className="w-full rounded-xl border border-subtle bg-canvas-subtle px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 transition-colors"
                   />
-                  {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+                  {errors.email && (
+                    <p id="contact-email-error" className="mt-1 text-xs text-rose-400">
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -263,24 +283,33 @@ export default function ContactSection() {
                 <input
                   id="subject"
                   type="text"
+                  enterKeyHint="next"
                   {...register('subject')}
-                  placeholder="e.g. Backend Engineer Opportunity at Tech Corp"
-                  className="w-full rounded-xl border border-subtle bg-canvas-subtle px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 focus:outline-none transition-colors"
+                  placeholder="e.g. Backend Engineer Opportunity"
+                  className="w-full rounded-xl border border-subtle bg-canvas-subtle px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 transition-colors"
                 />
               </div>
 
               <div>
                 <label htmlFor="message" className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Message *
+                  Message <span aria-hidden="true">*</span>
                 </label>
                 <textarea
                   id="message"
                   rows={5}
+                  enterKeyHint="done"
+                  required
+                  aria-invalid={errors.message ? 'true' : undefined}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   {...register('message', { required: 'Message is required' })}
-                  placeholder="Tell me about your team, tech stack, or the project you'd like to collaborate on..."
-                  className="w-full rounded-xl border border-subtle bg-canvas-subtle px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 focus:outline-none transition-colors resize-none"
+                  placeholder="Share details about your team, stack, or role..."
+                  className="w-full rounded-xl border border-subtle bg-canvas-subtle px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 transition-colors resize-y"
                 />
-                {errors.message && <p className="mt-1 text-xs text-rose-400">{errors.message.message}</p>}
+                {errors.message && (
+                  <p id="contact-message-error" className="mt-1 text-xs text-rose-400">
+                    {errors.message.message}
+                  </p>
+                )}
               </div>
 
               <button

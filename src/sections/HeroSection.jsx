@@ -2,15 +2,16 @@
 /* <!-- hallmark: theme=TH-08-midnight-cobalt --> */
 import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Download,
+  FileText,
   Mail,
   Server,
   Cloud,
   ShieldCheck,
   Terminal,
-  BookOpen,
   ExternalLink,
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
@@ -51,8 +52,8 @@ function Typewriter({ texts }) {
 }
 
 const metrics = [
-  { label: 'Core Stack', value: 'Python, Django, AWS' },
-  { label: 'Production POS', value: 'Biller Client ERP' },
+  { label: 'Core Stack', value: 'Python, Django, React' },
+  { label: 'Freelance POS', value: 'Biller v2 + ERP' },
   { label: 'Active Writing', value: 'blog.bhaveshkapre.in' },
 ];
 
@@ -61,12 +62,12 @@ export default function HeroSection() {
   const scrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section id="home" className="relative flex min-h-[88vh] items-center overflow-hidden border-b border-subtle pt-24 pb-16 sm:pt-28">
+    <section id="home" className="relative flex min-h-[88vh] items-center overflow-x-clip border-b border-subtle pt-24 pb-16 sm:pt-28">
       {/* Gentle ambient light */}
       <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[520px] h-[280px] bg-blue-500/10 blur-[140px] rounded-full pointer-events-none" />
 
       <div className="section-container relative z-10">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
           {/* Left Column: Bio & Hero Copy */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -81,7 +82,7 @@ export default function HeroSection() {
 
             <h1 className="display mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
               Bhavesh Kapre
-              <span className="mt-2.5 block text-blue-400 font-bold">Python, Django, AWS &amp; Server-Side Systems</span>
+              <span className="mt-2.5 block text-blue-400 font-bold">Python, Django, React &amp; Full-Stack Systems</span>
             </h1>
 
             <div className="mx-auto mt-4 min-h-7 max-w-2xl font-sans text-base sm:text-lg font-semibold text-blue-300 lg:mx-0">
@@ -97,25 +98,22 @@ export default function HeroSection() {
                 <span>View projects</span>
                 <ArrowRight size={16} />
               </motion.button>
-              <a
-                href={personalInfo.blog}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/resume"
                 className="cta-secondary"
-                aria-label="Read Technical Blog on blog.bhaveshkapre.in"
+                aria-label="View ATS-Friendly Resume"
               >
-                <BookOpen size={16} className="text-blue-400" />
-                <span>Read My Blog</span>
-                <ExternalLink size={13} className="text-slate-400" />
-              </a>
+                <FileText size={16} className="text-blue-400" />
+                <span>View Resume</span>
+              </Link>
               <a
                 href={personalInfo.resumeUrl}
-                download
+                download="Bhavesh_Kapre_Resume.pdf"
                 className="cta-outline"
-                aria-label="Download Resume"
+                aria-label="Download Resume PDF"
               >
                 <Download size={15} />
-                <span>Resume</span>
+                <span>Resume PDF</span>
               </a>
               <motion.button onClick={scrollToContact} className="cta-outline" whileTap={{ scale: 0.98 }}>
                 <Mail size={15} />
@@ -133,11 +131,8 @@ export default function HeroSection() {
           >
             <div className="flex items-center justify-between border-b border-subtle pb-4">
               <div>
-                <p className="text-xs uppercase tracking-wide text-blue-400 font-semibold">
-                  Engineering Profile
-                </p>
-                <h2 className="display mt-1 text-2xl font-bold text-white">
-                  Production Stack &amp; Active Projects
+                <h2 className="display text-2xl font-bold text-white">
+                  Current Stack &amp; Work
                 </h2>
               </div>
               <ShieldCheck className="text-blue-400" size={26} />
@@ -149,7 +144,7 @@ export default function HeroSection() {
                 <span>cat active_stack.json</span>
               </div>
               <p className="terminal-box text-slate-200 leading-relaxed font-sans">
-                Python 3.12, Django 5.1, Django REST Framework, MySQL, AWS EC2, S3, Tauri v2 POS
+                Python 3.12, Django 5 / 6, DRF, React 18 / 19, Next.js 16, Tauri v2, SQLite WAL, AWS EC2 &amp; S3
               </p>
 
               <div className="flex items-center gap-2 text-blue-300 font-bold">
@@ -162,7 +157,7 @@ export default function HeroSection() {
                 rel="noopener noreferrer"
                 className="terminal-box text-blue-300 hover:text-white flex items-center justify-between transition-colors group font-sans"
               >
-                <span>blog.bhaveshkapre.in — Backend &amp; Architecture Notes</span>
+                <span>blog.bhaveshkapre.in - Backend &amp; Architecture Notes</span>
                 <ExternalLink size={13} className="text-slate-400 group-hover:text-blue-400 shrink-0" />
               </a>
             </div>

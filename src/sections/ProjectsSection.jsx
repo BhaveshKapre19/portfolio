@@ -1,7 +1,7 @@
 /* <!-- hallmark: macrostructure=MS-01-bento-grid --> */
 /* <!-- hallmark: theme=TH-08-midnight-cobalt --> */
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   ExternalLink,
   ChevronLeft,
@@ -13,43 +13,77 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
-import { projects } from '../data/portfolioData';
+import { visibleProjects } from '../data/portfolioData';
 import { useInView } from '../hooks/useInView';
 
-const categories = ['All', 'Backend & Systems', 'Backend & APIs', 'Cloud & DevOps', 'Machine Learning'];
+const categories = ['All', 'Freelance & Client Systems', 'Backend & APIs', 'Cloud & DevOps', 'Machine Learning'];
 
 function ProjectModal({ project, onClose }) {
   const [imgIndex, setImgIndex] = useState(0);
-  const screenshots = project.screenshots || (project.image ? [project.image] : []);
+  const dialogRef = useRef(null);
+  const pressedOutsideRef = useRef(false);
+  const screenshots = project?.screenshots || (project?.image ? [project.image] : []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    setImgIndex(0);
+    if (project && !dialog.open) {
+      dialog.showModal();
+    } else if (!project && dialog.open) {
+      dialog.close();
+    }
+  }, [project]);
+
+  const isOutsideDialog = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+
+  if (!project) return null;
 
   return (
-    <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-3 sm:p-5 backdrop-blur-md"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      closedby="any"
+      aria-labelledby="project-modal-title"
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClose={onClose}
+      onPointerDown={(e) => {
+        const dialog = dialogRef.current;
+        if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+          pressedOutsideRef.current = isOutsideDialog(e, dialog);
+        }
+      }}
+      onPointerUp={(e) => {
+        const dialog = dialogRef.current;
+        if (dialog && !('closedBy' in HTMLDialogElement.prototype) && pressedOutsideRef.current && isOutsideDialog(e, dialog)) {
+          onClose();
+        }
+        pressedOutsideRef.current = false;
+      }}
+      className="m-auto max-h-[92vh] w-[min(56rem,calc(100%-1.5rem))] overflow-y-auto rounded-2xl border border-subtle bg-slate-900 p-0 text-slate-100 shadow-2xl"
     >
-      <motion.div
-        className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-subtle bg-slate-900 shadow-2xl"
-        initial={{ scale: 0.94, opacity: 0, y: 20 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.94, opacity: 0, y: 20 }}
-        transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div>
         {/* Sticky Modal Header */}
         <div className="sticky top-0 z-20 flex items-center justify-between border-b border-subtle bg-slate-900/95 px-5 py-4 backdrop-blur-md">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wide text-blue-400">
+            <h1 id="project-modal-title" className="font-display text-lg sm:text-xl font-bold text-white">
+              {project.title}
+            </h1>
+            <span className="text-xs font-semibold text-blue-400">
               {project.category}
             </span>
-            <h3 className="font-display text-lg sm:text-xl font-bold text-white">{project.title}</h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            autoFocus
             className="flex h-9 w-9 items-center justify-center rounded-xl border border-subtle text-slate-400 hover:border-blue-400 hover:text-white transition-colors"
-            aria-label="Close modal"
+            aria-label="Close project details"
           >
             <X size={18} />
           </button>
@@ -69,6 +103,7 @@ function ProjectModal({ project, onClose }) {
               {screenshots.length > 1 && (
                 <>
                   <button
+                    type="button"
                     className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-terminal-subtle text-white shadow-lg border border-subtle hover:bg-slate-800 transition-colors"
                     onClick={() => setImgIndex((i) => (i - 1 + screenshots.length) % screenshots.length)}
                     aria-label="Previous screenshot"
@@ -76,6 +111,7 @@ function ProjectModal({ project, onClose }) {
                     <ChevronLeft size={18} />
                   </button>
                   <button
+                    type="button"
                     className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-terminal-subtle text-white shadow-lg border border-subtle hover:bg-slate-800 transition-colors"
                     onClick={() => setImgIndex((i) => (i + 1) % screenshots.length)}
                     aria-label="Next screenshot"
@@ -86,7 +122,7 @@ function ProjectModal({ project, onClose }) {
                     {screenshots.map((_, idx) => (
                       <span
                         key={idx}
-                        className={`h-1.5 rounded-full transition-all ${
+                        className={`h-1.5 rounded-full transition-[width,background-color] ${
                           idx === imgIndex ? 'w-4 bg-blue-400' : 'w-1.5 bg-slate-600'
                         }`}
                       />
@@ -99,9 +135,9 @@ function ProjectModal({ project, onClose }) {
 
           {/* Description */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">
+            <h2 className="text-xs font-bold text-slate-400">
               Project Overview
-            </h4>
+            </h2>
             <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-200">
               {project.description}
             </p>
@@ -110,9 +146,9 @@ function ProjectModal({ project, onClose }) {
           {/* Key Deliverables */}
           {project.highlights && (
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">
-                Key Engineering Highlights
-              </h4>
+              <h2 className="text-xs font-bold text-slate-400">
+                Implementation Details
+              </h2>
               <ul className="mt-3 space-y-2">
                 {project.highlights.map((h, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
@@ -126,9 +162,9 @@ function ProjectModal({ project, onClose }) {
 
           {/* Tech Stack Chips */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-2.5">
+            <h2 className="text-xs font-bold text-slate-400 mb-2.5">
               Technologies &amp; Libraries
-            </h4>
+            </h2>
             <div className="flex flex-wrap gap-2">
               {project.tech.map((t) => (
                 <span key={t} className="tech-chip">
@@ -163,6 +199,7 @@ function ProjectModal({ project, onClose }) {
               </a>
             )}
             <button
+              type="button"
               onClick={onClose}
               className="cta-secondary !min-h-[40px] !py-2 !px-4 text-xs font-semibold ml-auto"
             >
@@ -170,8 +207,8 @@ function ProjectModal({ project, onClose }) {
             </button>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </dialog>
   );
 }
 
@@ -180,7 +217,7 @@ export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const filteredProjects = projects.filter((p) => {
+  const filteredProjects = visibleProjects.filter((p) => {
     if (activeCategory === 'All') return true;
     return p.category === activeCategory;
   });
@@ -199,11 +236,11 @@ export default function ProjectsSection() {
             <FolderKanban size={14} className="text-blue-400" />
             <span>Selected Engineering Systems</span>
           </div>
-          <h2 className="section-title">
-            Projects demonstrating architecture, data integrity, and deployment.
+                  <h2 className="section-title">
+            Projects and client builds.
           </h2>
           <p className="section-subtitle">
-            Explore verified software artifacts: desktop ERP platforms, custom MVC engines, cloud infrastructure, and intelligent APIs.
+            Screenshots and technical details from Biller v2 POS and ERP, custom PHP MVC builds, AWS storage setup, and Python tools.
           </p>
         </motion.div>
 
@@ -211,8 +248,10 @@ export default function ProjectsSection() {
         <div className="mb-10 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
           {categories.map((cat) => (
             <button
+              type="button"
               key={cat}
               onClick={() => setActiveCategory(cat)}
+              aria-pressed={activeCategory === cat}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                 activeCategory === cat
                   ? 'bg-blue-600 text-white shadow-sm'
@@ -232,18 +271,20 @@ export default function ProjectsSection() {
             return (
               <motion.article
                 key={project.id || project.title}
-                className={`bento-card group cursor-pointer overflow-hidden flex flex-col justify-between ${
+                className={`bento-card group overflow-hidden flex flex-col justify-between ${
                   isFeatured ? 'md:col-span-2 lg:col-span-2' : ''
                 }`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.4, delay: idx * 0.05, ease: 'easeOut' }}
                 whileHover={{ y: -3 }}
-                onClick={() => setSelectedProject(project)}
               >
                 {/* Visual Header / Banner */}
-                <div
-                  className={`relative w-full overflow-hidden border-b border-subtle bg-canvas-subtle flex items-center justify-center ${
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`Inspect ${project.title}`}
+                  className={`relative block w-full overflow-hidden border-b border-subtle bg-canvas-subtle flex items-center justify-center text-left ${
                     isFeatured ? 'h-64 sm:h-72' : 'h-52'
                   }`}
                 >
@@ -258,25 +299,22 @@ export default function ProjectsSection() {
                   {isFeatured && (
                     <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-blue-400/40 bg-slate-900/90 px-3.5 py-1 text-xs font-semibold text-blue-200 backdrop-blur-md">
                       <Cpu size={13} className="text-blue-400" />
-                      <span>Featured Enterprise Architecture</span>
+                      <span>Featured Freelance System</span>
                     </div>
                   )}
                   {project.liveUrl && (
                     <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-sky-950/80 px-3 py-1 text-xs font-semibold text-sky-200 backdrop-blur-md">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-sky-400" />
-                      </span>
+                      <BookOpen size={12} className="text-sky-400" />
                       <span>Live at blog.bhaveshkapre.in</span>
                     </div>
                   )}
-                </div>
+                </button>
 
                 {/* Card Content */}
                 <div className="p-6 flex flex-col justify-between flex-1">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-blue-400">
+                      <span className="text-xs font-semibold text-blue-400">
                         {project.category}
                       </span>
                       {project.status && (
@@ -323,7 +361,6 @@ export default function ProjectsSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
-                            onClick={(e) => e.stopPropagation()}
                           >
                             <GithubIcon size={14} />
                             <span>GitHub</span>
@@ -335,7 +372,6 @@ export default function ProjectsSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 transition-colors font-medium"
-                            onClick={(e) => e.stopPropagation()}
                           >
                             <BookOpen size={13} />
                             <span>Live Blog</span>
@@ -345,10 +381,14 @@ export default function ProjectsSection() {
                           <span className="text-slate-400 font-mono text-xs">Desktop &amp; LAN</span>
                         )}
                       </div>
-                      <span className="inline-flex items-center gap-1 text-blue-400 group-hover:text-blue-300 transition-colors text-xs font-medium">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 transition-colors text-xs font-medium"
+                      >
                         <span>Inspect Specs</span>
                         <ExternalLink size={12} />
-                      </span>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -368,13 +408,13 @@ export default function ProjectsSection() {
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/40 bg-blue-950/40 px-3 py-1 text-xs font-semibold text-blue-200">
                 <BookOpen size={13} className="text-blue-400" />
-                <span>Engineering Writing &amp; Deep Dives</span>
+                <span>Technical Writing</span>
               </div>
               <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-                Read Real Production Logs &amp; Architectural Breakdowns
+                Notes on backend patterns, database schemas, and server setups
               </h3>
               <p className="text-sm leading-relaxed text-slate-300">
-                I maintain <strong className="text-white font-mono">blog.bhaveshkapre.in</strong> where I publish in-depth articles on backend design patterns, AWS deployment strategies, ESC/POS printer hardware protocols, and database schema migrations.
+                I write about backend work, database schemas, and Linux/AWS setups on <strong className="text-white font-mono">blog.bhaveshkapre.in</strong>.
               </p>
             </div>
             <div className="shrink-0">
@@ -392,15 +432,11 @@ export default function ProjectsSection() {
         </motion.div>
       </div>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <ProjectModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
-        )}
-      </AnimatePresence>
+      {/* Native Top-Layer Modal */}
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }

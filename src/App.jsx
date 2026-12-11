@@ -13,13 +13,17 @@ import ContactSection from './sections/ContactSection';
 import Footer from './sections/Footer';
 import ThemeSoftBlue from './pages/ThemeSoftBlue';
 import SitemapPage from './pages/SitemapPage';
+import ResumePage from './pages/ResumePage';
 
 function DarkPortfolio() {
   return (
     <>
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to main content
+      </a>
       <LoadingScreen />
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <HeroSection />
         <ProjectsSection />
         <AboutSection />
@@ -40,6 +44,7 @@ function App() {
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<DarkPortfolio />} />
+        <Route path="/resume" element={<ResumePage />} />
         <Route path="/sitemap" element={<SitemapPage />} />
         <Route path="/theme" element={<ThemeSoftBlue />} />
         <Route path="/theme4" element={<ThemeSoftBlue />} />

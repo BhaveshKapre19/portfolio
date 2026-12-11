@@ -29,10 +29,10 @@ export default function ExperienceSection() {
             <span>Career &amp; Education Journey</span>
           </div>
           <h2 className="section-title">
-            Engineering Milestones &amp; Professional Journey.
+            Education, freelance work, and certifications.
           </h2>
           <p className="section-subtitle">
-            Formal computer science foundation, independent systems engineering, production POS delivery, and active cloud preparation.
+            Two computer science degrees, verified cloud certifications, and freelance software delivery.
           </p>
         </motion.div>
 
@@ -68,7 +68,7 @@ export default function ExperienceSection() {
                   {/* Timeline Card */}
                   <div className="bento-card flex-1 p-5 sm:p-6 transition-colors hover:border-blue-400/50">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-blue-400">
+                      <span className="text-xs font-semibold text-blue-400">
                         {event.period}
                       </span>
                       {event.grade && (

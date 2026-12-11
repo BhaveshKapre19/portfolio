@@ -5,7 +5,7 @@ import {
   Server,
   Cloud,
   Database,
-  Printer,
+  Monitor,
   Wrench,
   Cpu,
   Layers,
@@ -15,10 +15,10 @@ import { useInView } from '../hooks/useInView';
 
 const iconMap = {
   'Backend & APIs': Server,
+  'Frontend & Desktop': Monitor,
+  'Databases & Storage': Database,
   'Cloud & Infrastructure': Cloud,
-  'Databases & Ledgers': Database,
-  'Domain & Hardware Integrations': Printer,
-  'Developer Tooling & Workflow': Wrench,
+  'Developer Tooling': Wrench,
 };
 
 export default function SkillsSection() {
@@ -39,10 +39,10 @@ export default function SkillsSection() {
             <span>Technical Competencies</span>
           </div>
           <h2 className="section-title">
-            Skills honed through building production-grade systems.
+            Tools and technologies.
           </h2>
           <p className="section-subtitle">
-            A practical, multi-disciplinary toolkit centered on backend rigor, desktop ergonomics, and cloud infrastructure.
+            Languages, frameworks, databases, and cloud tools I use across my projects.
           </p>
         </motion.div>
 

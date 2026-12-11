@@ -23,10 +23,10 @@ export default function CertificationsSection() {
             <span>Verified Credentials</span>
           </div>
           <h2 className="section-title">
-            Industry-recognized certifications and verified assessments.
+            Certifications and assessments.
           </h2>
           <p className="section-subtitle">
-            Demonstrating structured expertise across Amazon Web Services, Microsoft Azure, Google Cloud, and relational databases.
+            Completed courses and exams in AWS, Microsoft Azure, Google Cloud, Linux, SQL, and PHP.
           </p>
         </motion.div>
 

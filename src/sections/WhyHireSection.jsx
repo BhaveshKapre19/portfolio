@@ -6,7 +6,7 @@ import { whyHireCards } from '../data/portfolioData';
 import { useInView } from '../hooks/useInView';
 
 const iconMap = {
-  'Production Delivery': Zap,
+  'Client Delivery': Zap,
   'Backend Core': ShieldCheck,
   'Cloud Infrastructure': HardDrive,
   'Technical Writing': Terminal,
@@ -35,15 +35,15 @@ export default function WhyHireSection() {
             <span>Why Hire Me</span>
           </div>
           <h2 className="section-title">
-            Engineering Capabilities &amp; Production Readiness.
+            How I work.
           </h2>
           <p className="section-subtitle">
-            Real-world systems delivery, certified cloud fundamentals, and transparent engineering documentation.
+            Client software shipped, backend APIs built, cloud courses completed, and technical notes published.
           </p>
         </motion.div>
 
         {/* Asymmetric Bento Architecture */}
-        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-stretch">
           {/* Primary Anchor Card: Server-Side & Financial Rigor */}
           <motion.div
             className="bento-card p-6 sm:p-8 flex flex-col justify-between"
@@ -56,7 +56,7 @@ export default function WhyHireSection() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/30 bg-canvas-subtle text-blue-400">
                   <PrimaryIcon size={22} />
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-wide text-blue-400">
+                <span className="text-xs font-semibold text-blue-400">
                   {primaryCard.tag}
                 </span>
               </div>
@@ -73,17 +73,17 @@ export default function WhyHireSection() {
               <div className="mt-6 terminal-box space-y-2">
                 <div className="flex items-center gap-2 text-blue-300 font-bold text-xs font-mono">
                   <Terminal size={13} />
-                  <span>biller-erp — production freelancing project</span>
+                  <span>biller-v2 - client POS &amp; ERP</span>
                 </div>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-sans">
-                  Django REST backend, GST billing engine, ESC/POS thermal printing, SQLite database, Tauri v2 desktop client
+                  Tauri v2 and React 18 desktop client, Rust SQLite offline outbox, Django 5.1 DRF LAN backend, Indian GST engine, and ESC/POS receipt payloads
                 </p>
               </div>
             </div>
 
             <div className="mt-6 pt-4 border-t border-subtle flex items-center gap-2 text-xs font-semibold text-blue-300">
               <CheckCircle2 size={15} />
-              <span>Verified via Production Delivery &amp; Real Codebases</span>
+              <span>Source code and screenshots available in Projects</span>
             </div>
           </motion.div>
 
@@ -105,23 +105,18 @@ export default function WhyHireSection() {
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/30 bg-canvas-subtle text-blue-400">
                         <Icon size={18} />
                       </div>
-                      <span className="text-xs font-semibold uppercase tracking-wide text-blue-400">
+                      <span className="text-xs font-semibold text-blue-400">
                         {card.tag}
                       </span>
                     </div>
 
-                    <h4 className="font-display text-lg font-bold text-white">
+                    <h3 className="font-display text-lg font-bold text-white">
                       {card.title}
-                    </h4>
+                    </h3>
 
                     <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-300">
                       {card.description}
                     </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-subtle flex items-center gap-1.5 text-xs font-semibold text-blue-300">
-                    <CheckCircle2 size={13} />
-                    <span>Verified via Projects, Cloud Credentials &amp; Blog</span>
                   </div>
                 </motion.div>
               );

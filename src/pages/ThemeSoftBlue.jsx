@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -27,13 +27,14 @@ import {
   Zap,
   HardDrive,
   Sparkles,
-  Printer,
+  Monitor,
   Wrench,
   Send,
   ArrowUp,
   Moon,
   Menu,
   BookOpen,
+  FileText,
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 import profileImg from '../assets/profile.jpg';
@@ -42,20 +43,20 @@ import {
   personalInfo,
   aboutText,
   skillCategories,
-  projects,
+  visibleProjects,
   certifications,
   timeline,
   whyHireCards,
 } from '../data/portfolioData';
 
-const categories = ['All', 'Backend & Systems', 'Backend & APIs', 'Cloud & DevOps', 'Machine Learning'];
+const categories = ['All', 'Freelance & Client Systems', 'Backend & APIs', 'Cloud & DevOps', 'Machine Learning'];
 
 const skillIconMap = {
   'Backend & APIs': Server,
+  'Frontend & Desktop': Monitor,
+  'Databases & Storage': HardDrive,
   'Cloud & Infrastructure': Cloud,
-  'Databases & Ledgers': HardDrive,
-  'Domain & Hardware Integrations': Printer,
-  'Developer Tooling & Workflow': Wrench,
+  'Developer Tooling': Wrench,
 };
 
 const timelineIconMap = {
@@ -69,162 +70,186 @@ const whyHireIcons = [Zap, ShieldCheck, HardDrive, BookOpen];
 const aboutHighlights = [
   { icon: Server, label: 'REST API Development', detail: 'Django REST Framework, JWT auth, structured endpoints' },
   { icon: ShieldCheck, label: 'Server-Side Logic', detail: 'Business rules & calculations computed on the backend' },
-  { icon: Cloud, label: 'Cloud & Linux', detail: 'AWS EC2, S3, IAM, Nginx reverse proxy' },
+  { icon: Cloud, label: 'Cloud & Linux', detail: 'AWS EC2, S3, IAM roles, Azure fundamentals' },
   { icon: HardDrive, label: 'Database Design', detail: 'MySQL, SQLite, schema design, optimized queries' },
 ];
 
 function SoftProjectModal({ project, onClose }) {
   const [imgIndex, setImgIndex] = useState(0);
+  const dialogRef = useRef(null);
+  const pointerDownTargetRef = useRef(null);
   const screenshots = project.screenshots || (project.image ? [project.image] : []);
 
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  }, []);
+
+  const handleCancel = (e) => {
+    e.preventDefault();
+    onClose();
+  };
+
+  const handlePointerDown = (e) => {
+    pointerDownTargetRef.current = e.target;
+  };
+
+  const handlePointerUp = (e) => {
+    if (e.target === dialogRef.current && pointerDownTargetRef.current === dialogRef.current) {
+      onClose();
+    }
+    pointerDownTargetRef.current = null;
+  };
+
   return (
-    <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 p-3 sm:p-5 backdrop-blur-md"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      closedby="any"
+      onCancel={handleCancel}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      aria-labelledby="soft-project-modal-title"
+      className="m-auto max-h-[92vh] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/60 backdrop:backdrop-blur-md"
     >
-      <motion.div
-        className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
-        initial={{ scale: 0.95, opacity: 0, y: 20 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.95, opacity: 0, y: 20 }}
-        transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/95 px-6 py-4 backdrop-blur-md">
-          <div>
-            <span className="font-sans text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
-              {project.category}
-            </span>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">{project.title}</h3>
+      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/95 px-6 py-4 backdrop-blur-md">
+        <div>
+          <span className="font-sans text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+            {project.category}
+          </span>
+          <h3 id="soft-project-modal-title" className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">{project.title}</h3>
+        </div>
+        <button
+          type="button"
+          autoFocus
+          onClick={onClose}
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:border-blue-400 hover:text-blue-600 transition-colors"
+          aria-label="Close modal"
+        >
+          <X size={18} />
+        </button>
+      </div>
+
+      <div className="space-y-6 p-6 sm:p-8">
+        {screenshots.length > 0 && (
+          <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
+            <img
+              src={screenshots[imgIndex]}
+              alt={`${project.title} preview ${imgIndex + 1}`}
+              width="1280"
+              height="800"
+              className="w-full rounded-lg object-contain max-h-[460px] bg-white"
+            />
+            {screenshots.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-800 shadow-md border border-slate-200 hover:bg-blue-50 transition-colors"
+                  onClick={() => setImgIndex((i) => (i - 1 + screenshots.length) % screenshots.length)}
+                  aria-label="Previous screenshot"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-800 shadow-md border border-slate-200 hover:bg-blue-50 transition-colors"
+                  onClick={() => setImgIndex((i) => (i + 1) % screenshots.length)}
+                  aria-label="Next screenshot"
+                >
+                  <ChevronRight size={18} />
+                </button>
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 rounded-full bg-white/90 px-3 py-1 border border-slate-200 shadow-xs">
+                  {screenshots.map((_, idx) => (
+                    <span
+                      key={idx}
+                      className={`h-1.5 w-1.5 rounded-full transition-[width,background-color] ${
+                        idx === imgIndex ? 'w-4 bg-blue-600' : 'bg-slate-300'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
-          <button
-            onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:border-blue-400 hover:text-blue-600 transition-colors"
-            aria-label="Close modal"
-          >
-            <X size={18} />
-          </button>
+        )}
+
+        <div>
+          <h4 className="font-sans text-xs font-bold text-slate-800">
+            Project Overview
+          </h4>
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-600">
+            {project.description}
+          </p>
         </div>
 
-        <div className="space-y-6 p-6 sm:p-8">
-          {screenshots.length > 0 && (
-            <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
-              <img
-                src={screenshots[imgIndex]}
-                alt={`${project.title} preview ${imgIndex + 1}`}
-                className="w-full rounded-lg object-contain max-h-[460px] bg-white"
-              />
-              {screenshots.length > 1 && (
-                <>
-                  <button
-                    className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-800 shadow-md border border-slate-200 hover:bg-blue-50 transition-colors"
-                    onClick={() => setImgIndex((i) => (i - 1 + screenshots.length) % screenshots.length)}
-                    aria-label="Previous screenshot"
-                  >
-                    <ChevronLeft size={18} />
-                  </button>
-                  <button
-                    className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-800 shadow-md border border-slate-200 hover:bg-blue-50 transition-colors"
-                    onClick={() => setImgIndex((i) => (i + 1) % screenshots.length)}
-                    aria-label="Next screenshot"
-                  >
-                    <ChevronRight size={18} />
-                  </button>
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 rounded-full bg-white/90 px-3 py-1 border border-slate-200 shadow-xs">
-                    {screenshots.map((_, idx) => (
-                      <span
-                        key={idx}
-                        className={`h-1.5 w-1.5 rounded-full transition-all ${
-                          idx === imgIndex ? 'w-4 bg-blue-600' : 'bg-slate-300'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-
+        {project.highlights && (
           <div>
-            <h4 className="font-sans text-xs font-bold uppercase tracking-wide text-slate-800">
-              Project Overview
+            <h4 className="font-sans text-xs font-bold text-slate-800">
+              Key Implementation Details
             </h4>
-            <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-600">
-              {project.description}
-            </p>
-          </div>
-
-          {project.highlights && (
-            <div>
-              <h4 className="font-sans text-xs font-bold uppercase tracking-wide text-slate-800">
-                Key Engineering Highlights
-              </h4>
-              <ul className="mt-3 space-y-2">
-                {project.highlights.map((h, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
-                    <CheckCircle2 size={16} className="text-blue-600 shrink-0 mt-0.5" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {project.architecture && (
-            <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4 text-xs space-y-2">
-              <p className="font-sans text-slate-900 font-bold uppercase tracking-wide">Architecture Topology</p>
-              <div className="grid sm:grid-cols-2 gap-2 text-slate-600 pt-1">
-                <div><span className="text-slate-900 font-semibold">Frontend: </span>{project.architecture.frontend}</div>
-                <div><span className="text-slate-900 font-semibold">Backend: </span>{project.architecture.backend}</div>
-                <div><span className="text-slate-900 font-semibold">Database: </span>{project.architecture.database}</div>
-                <div><span className="text-slate-900 font-semibold">Network: </span>{project.architecture.network}</div>
-              </div>
-            </div>
-          )}
-
-          <div>
-            <h4 className="font-sans text-xs font-bold uppercase tracking-wide text-slate-800 mb-2">
-              Technologies &amp; Libraries
-            </h4>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tech.map((t) => (
-                <span key={t} className="soft-blue-pill">
-                  {t}
-                </span>
+            <ul className="mt-3 space-y-2">
+              {project.highlights.map((h, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
+                  <CheckCircle2 size={16} className="text-blue-600 shrink-0 mt-0.5" />
+                  <span>{h}</span>
+                </li>
               ))}
+            </ul>
+          </div>
+        )}
+
+        {project.architecture && (
+          <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4 text-xs space-y-2">
+            <p className="font-sans text-slate-900 font-bold">Architecture Overview</p>
+            <div className="grid sm:grid-cols-2 gap-2 text-slate-600 pt-1">
+              <div><span className="text-slate-900 font-semibold">Frontend: </span>{project.architecture.frontend}</div>
+              <div><span className="text-slate-900 font-semibold">Backend: </span>{project.architecture.backend}</div>
+              <div><span className="text-slate-900 font-semibold">Database: </span>{project.architecture.database}</div>
+              <div><span className="text-slate-900 font-semibold">Network: </span>{project.architecture.network}</div>
             </div>
           </div>
+        )}
 
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-soft-outline"
-              >
-                <GithubIcon size={16} />
-                <span>Source Code</span>
-              </a>
-            )}
-            {(project.live || project.liveUrl) && (
-              <a
-                href={project.live || project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-soft-blue"
-              >
-                <ExternalLink size={16} />
-                <span>Visit Live System / Blog</span>
-              </a>
-            )}
+        <div>
+          <h4 className="font-sans text-xs font-bold text-slate-800 mb-2">
+            Technologies &amp; Libraries
+          </h4>
+          <div className="flex flex-wrap gap-1.5">
+            {project.tech.map((t) => (
+              <span key={t} className="soft-blue-pill">
+                {t}
+              </span>
+            ))}
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-soft-outline"
+            >
+              <GithubIcon size={16} />
+              <span>Source Code</span>
+            </a>
+          )}
+          {(project.live || project.liveUrl) && (
+            <a
+              href={project.live || project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-soft-blue"
+            >
+              <ExternalLink size={16} />
+              <span>Visit Live System / Blog</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </dialog>
   );
 }
 
@@ -236,14 +261,19 @@ export default function ThemeSoftBlue() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  const { register, handleSubmit, reset } = useForm();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({ mode: 'onBlur' });
 
   useEffect(() => {
-    document.title = 'Bhavesh Kapre | Python Backend Developer (Soft Blue Theme)';
+    document.title = 'Bhavesh Kapre | Backend & Full-Stack Developer (Soft Blue Theme)';
 
     const handleScroll = () => {
       const sections = navLinks
-        .filter((link) => !link.external)
+        .filter((link) => link.href && !link.external)
         .map((link) => link.href.slice(1));
       for (const section of sections.reverse()) {
         const el = document.getElementById(section);
@@ -281,21 +311,24 @@ export default function ThemeSoftBlue() {
     setMobileOpen(false);
   };
 
-  const filteredProjects = projects.filter((p) => {
+  const filteredProjects = visibleProjects.filter((p) => {
     if (activeCategory === 'All') return true;
     if (activeCategory === 'Featured') return p.featured;
     return p.category === activeCategory;
   });
 
   return (
-    <div className="theme-soft-blue min-h-screen text-slate-600 antialiased selection:bg-blue-100 selection:text-blue-900 bg-[#FAFBFF] font-sans">
+    <div className="theme-soft-blue min-h-screen text-slate-600 antialiased selection:bg-blue-100 selection:text-blue-900 bg-sb-canvas font-sans">
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to main content
+      </a>
       {/* Top Navbar */}
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-[#FAFBFF]/95 shadow-xs backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-sb-header shadow-xs backdrop-blur-md">
         <div className="section-container flex h-16 items-center justify-between">
           {/* Logo & Brand */}
           <button
             onClick={() => handleNavClick('#home')}
-            className="flex items-center gap-3 text-left focus:outline-none"
+            className="flex items-center gap-3 text-left rounded-xl"
             aria-label="Bhavesh Kapre Home"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white shadow-xs">
@@ -306,14 +339,25 @@ export default function ThemeSoftBlue() {
                 Bhavesh Kapre
               </span>
               <span className="block text-xs font-medium text-slate-500">
-                Backend &amp; Systems
+                Backend &amp; Full-Stack
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-1 shadow-2xs">
+          <nav className="hidden lg:flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-1 shadow-2xs" aria-label="Main Navigation">
             {navLinks.map((link) => {
+              if (link.to) {
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="rounded-full px-3.5 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-blue-50/70 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                );
+              }
               if (link.external) {
                 return (
                   <a
@@ -321,7 +365,7 @@ export default function ThemeSoftBlue() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-blue-50/70 transition-all"
+                    className="flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-blue-50/70 transition-colors"
                   >
                     <span>{link.label}</span>
                     <ExternalLink size={11} className="text-slate-400" />
@@ -333,7 +377,7 @@ export default function ThemeSoftBlue() {
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all ${
+                  className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors ${
                     active
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-blue-50/70'
@@ -349,7 +393,7 @@ export default function ThemeSoftBlue() {
           <div className="flex items-center gap-2.5">
             <Link
               to="/"
-              className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-600 transition-all shadow-2xs"
+              className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-600 transition-colors shadow-2xs"
               title="Switch to Dark Theme"
             >
               <Moon size={14} className="text-slate-600" />
@@ -413,10 +457,22 @@ export default function ThemeSoftBlue() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="border-b border-slate-200 bg-[#FAFBFF] px-5 py-4 lg:hidden shadow-lg"
+              className="border-b border-slate-200 bg-sb-canvas px-5 py-4 lg:hidden shadow-lg"
             >
               <div className="flex flex-col space-y-1">
                 {navLinks.map((link) => {
+                  if (link.to) {
+                    return (
+                      <Link
+                        key={link.to}
+                        to={link.to}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center justify-between rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:text-blue-600"
+                      >
+                        <span>{link.label}</span>
+                      </Link>
+                    );
+                  }
                   if (link.external) {
                     return (
                       <a
@@ -456,7 +512,7 @@ export default function ThemeSoftBlue() {
                     <Moon size={14} className="text-slate-700" />
                     <span>Switch to Dark Theme</span>
                   </span>
-                  <span>&rarr;</span>
+                  <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
             </motion.div>
@@ -464,21 +520,22 @@ export default function ThemeSoftBlue() {
         </AnimatePresence>
       </header>
 
+      <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}
       <section id="home" className="border-b border-slate-200 pt-8 pb-16 sm:pt-10 sm:pb-20">
         <div className="section-container">
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
+          <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-12 items-center">
             {/* Left Column: Hero Text */}
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1 text-slate-700 shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-blue-500 animate-pulse" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1 text-slate-700 shadow-2xs" role="status">
+                <CheckCircle2 size={14} className="text-blue-600 shrink-0" />
                 <span className="text-xs font-semibold text-slate-700">{personalInfo.availability}</span>
               </div>
 
               <h1 className="font-display mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1]">
                 Bhavesh Kapre
                 <span className="block text-2xl sm:text-3xl lg:text-4xl font-bold text-blue-600 mt-2">
-                  learning, building, ready to contribute.
+                  Python, Django, React &amp; Full-Stack Systems
                 </span>
               </h1>
 
@@ -491,14 +548,18 @@ export default function ThemeSoftBlue() {
                   <span>View projects</span>
                   <ArrowRight size={16} />
                 </button>
+                <Link to="/resume" className="btn-soft-outline">
+                  <FileText size={15} />
+                  <span>View Resume</span>
+                </Link>
+                <a href={personalInfo.resumeUrl} download="Bhavesh_Kapre_Resume.pdf" className="btn-soft-outline">
+                  <Download size={15} />
+                  <span>Resume PDF</span>
+                </a>
                 <button onClick={() => handleNavClick('#contact')} className="btn-soft-outline">
                   <Mail size={16} />
                   <span>Contact me</span>
                 </button>
-                <a href={personalInfo.resumeUrl} download className="btn-soft-outline">
-                  <Download size={15} />
-                  <span>Resume</span>
-                </a>
                 <a
                   href={personalInfo.blog}
                   target="_blank"
@@ -517,50 +578,47 @@ export default function ThemeSoftBlue() {
             <div className="soft-blue-card p-6 sm:p-7 bg-white">
               <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                 <div>
-                  <p className="font-sans text-xs uppercase tracking-wide text-blue-600 font-bold">
-                    SYSTEM PROFILE
-                  </p>
-                  <h2 className="font-display mt-1 text-2xl font-bold text-slate-900">
-                    Builder, learner, ready to contribute
+                  <h2 className="font-display text-2xl font-bold text-slate-900">
+                    Active Stack &amp; Client Work
                   </h2>
                 </div>
                 <ShieldCheck className="text-blue-600" size={28} />
               </div>
 
               <div className="mt-5 space-y-3 text-xs sm:text-sm">
-                <p className="text-slate-900 font-mono font-bold">$ deploy --target backend</p>
+                <p className="text-slate-900 font-mono font-bold">$ stack --active</p>
                 <p className="rounded-xl border border-blue-100 bg-blue-50/70 p-3 text-slate-700 leading-relaxed font-sans">
-                  API design, authentication flow, database schema, Linux server setup, AWS services.
+                  Python, Django 5/6, DRF, React 18/19, Next.js 16, Tauri v2, SQLite WAL, AWS EC2 &amp; S3.
                 </p>
                 <p className="text-slate-900 font-mono font-bold">$ status --career</p>
                 <p className="rounded-xl border border-blue-100 bg-blue-50/70 p-3 text-slate-700 leading-relaxed font-sans">
-                  Ready for backend, cloud, and API integration opportunities.
+                  Available immediately for backend, full-stack, and cloud engineering roles.
                 </p>
               </div>
 
               <div className="mt-5 grid grid-cols-3 gap-2.5">
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-center">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    CORE STACK
+                  <p className="font-sans text-xs font-semibold text-slate-500">
+                    Core Stack
                   </p>
                   <p className="mt-1 font-display text-xs sm:text-sm font-bold text-slate-900">
-                    Python + AWS
+                    Python + React
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-center">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    FOCUS
+                  <p className="font-sans text-xs font-semibold text-slate-500">
+                    Freelance POS
                   </p>
                   <p className="mt-1 font-display text-xs sm:text-sm font-bold text-slate-900">
-                    APIs + Cloud
+                    Biller v2 ERP
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-center">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    READY FOR
+                  <p className="font-sans text-xs font-semibold text-slate-500">
+                    Ready For
                   </p>
                   <p className="mt-1 font-display text-xs sm:text-sm font-bold text-slate-900">
-                    Backend roles
+                    Full-Time Roles
                   </p>
                 </div>
               </div>
@@ -588,10 +646,10 @@ export default function ThemeSoftBlue() {
               Featured Engineering
             </span>
             <h2 className="font-display mt-3 text-3xl sm:text-4xl font-bold text-slate-900">
-              Projects — From Freelancing Work to Personal Learning
+              Freelance deliveries and personal engineering builds.
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
-              One real freelancing project (Biller ERP) plus several personal and learning projects across backend, cloud, and ML.
+              Real screenshots and architecture breakdowns from Biller v2 POS and ERP, custom PHP MVC frameworks, AWS deployments, and Python applications.
             </p>
           </div>
 
@@ -601,7 +659,7 @@ export default function ThemeSoftBlue() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                   activeCategory === cat
                     ? 'bg-blue-600 text-white shadow-xs'
                     : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-slate-900'
@@ -615,9 +673,10 @@ export default function ThemeSoftBlue() {
           {/* Projects Grid */}
           <div className="grid gap-6 md:grid-cols-2">
             {filteredProjects.map((project) => (
-              <div
+              <button
                 key={project.id || project.title}
-                className="soft-blue-card group cursor-pointer overflow-hidden p-6 flex flex-col justify-between"
+                type="button"
+                className="soft-blue-card group cursor-pointer overflow-hidden p-6 flex flex-col justify-between text-left w-full"
                 onClick={() => setSelectedProject(project)}
               >
                 <div>
@@ -625,6 +684,8 @@ export default function ThemeSoftBlue() {
                     <img
                       src={project.image}
                       alt={project.title}
+                      width="800"
+                      height="450"
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       loading="lazy"
                     />
@@ -673,10 +734,10 @@ export default function ThemeSoftBlue() {
                       <span>View Architecture &amp; Code</span>
                       <ArrowRight size={13} />
                     </span>
-                    <span className="text-xs text-slate-500">Explore Details &rarr;</span>
+                    <span className="text-xs text-slate-500">Explore Details</span>
                   </div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -690,26 +751,29 @@ export default function ThemeSoftBlue() {
               Professional Background
             </span>
             <h2 className="font-display mt-3 text-3xl sm:text-4xl font-bold text-slate-900">
-              Backend Engineer building resilient APIs, production POS systems, and AWS workloads.
+              CS graduate building Python APIs, desktop POS software, and cloud backends.
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
-              Designing reliable server-side architectures with Python, Django, MySQL, and automated AWS deployments.
+              Focused on Python, Django, PostgreSQL and MySQL, and reliable day-to-day server code.
             </p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
             {/* Left: Photo + Capability Highlights */}
             <div className="soft-blue-card p-5 sm:p-6 bg-white">
-              <div className="relative overflow-hidden rounded-xl border border-slate-200">
+              <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <img
                   src={profileImg}
                   alt={personalInfo.name}
-                  className="aspect-[4/4.5] w-full object-cover object-center"
+                  width="200"
+                  height="200"
+                  loading="lazy"
+                  className="aspect-square w-full max-w-[300px] mx-auto rounded-lg object-cover object-top"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent p-4 pt-10 text-white">
-                  <p className="font-display text-lg font-bold">{personalInfo.name}</p>
-                  <div className="flex items-center gap-1.5 text-xs text-blue-200 mt-0.5">
-                    <MapPin size={13} />
+                <div className="mt-3 flex items-center justify-between gap-2 px-1 text-slate-900">
+                  <p className="font-display text-base font-bold">{personalInfo.name}</p>
+                  <div className="flex items-center gap-1 text-xs text-slate-600">
+                    <MapPin size={13} className="text-blue-600 shrink-0" />
                     <span>{personalInfo.location}</span>
                   </div>
                 </div>
@@ -732,7 +796,7 @@ export default function ThemeSoftBlue() {
             {/* Right: Narrative & Engineering Principles */}
             <div className="soft-blue-card p-6 sm:p-8 bg-white space-y-6">
               <div>
-                <span className="font-sans text-xs font-semibold text-blue-600 uppercase tracking-wide">
+                <span className="font-sans text-xs font-semibold text-blue-600">
                   Summary &amp; Trajectory
                 </span>
                 <h3 className="font-display mt-1 text-2xl font-bold text-slate-900">
@@ -747,7 +811,7 @@ export default function ThemeSoftBlue() {
                 <div className="flex items-center gap-2 text-blue-600 mb-2">
                   <HeartHandshake size={18} />
                   <h4 className="font-display text-sm font-bold text-slate-900">
-                    Resilience &amp; Continuous Growth (2022 &mdash; 2026)
+                    Career Gap &amp; Freelance Delivery (2022 - 2026)
                   </h4>
                 </div>
                 <p className="text-xs sm:text-sm leading-relaxed text-slate-700">
@@ -756,7 +820,7 @@ export default function ThemeSoftBlue() {
               </div>
 
               <div>
-                <span className="font-sans text-xs font-semibold text-slate-500 uppercase tracking-wide block mb-3">
+                <span className="font-sans text-xs font-semibold text-slate-500 block mb-3">
                   What I Focus On
                 </span>
                 <div className="grid sm:grid-cols-2 gap-3">
@@ -822,7 +886,7 @@ export default function ThemeSoftBlue() {
                         key={s.name}
                         className="soft-blue-pill !text-xs font-medium"
                       >
-                        {s.name} {s.level && <span className="text-slate-400">&bull; {s.level}</span>}
+                        {s.name} {s.level && <span className="text-slate-500">({s.level})</span>}
                       </span>
                     ))}
                   </div>
@@ -841,10 +905,10 @@ export default function ThemeSoftBlue() {
               Verified Credentials
             </span>
             <h2 className="font-display mt-3 text-3xl sm:text-4xl font-bold text-slate-900">
-              Industry-recognized certifications and verified assessments.
+              Courses &amp; Certifications
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
-              Demonstrating structured expertise across Amazon Web Services, Microsoft Azure, Google Cloud, and relational databases.
+              Completed courses and skill checks across AWS, Microsoft Azure, Google Cloud, and SQL.
             </p>
           </div>
 
@@ -912,10 +976,10 @@ export default function ThemeSoftBlue() {
               Career &amp; Education Journey
             </span>
             <h2 className="font-display mt-3 text-3xl sm:text-4xl font-bold text-slate-900">
-              My path: two CS degrees, independent learning, one freelancing project — now ready to work.
+              Education, freelance work, and certifications.
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
-              Two computer science qualifications, self-directed study through certifications, one real freelancing project, and now actively seeking my first full-time role.
+              Two computer science qualifications, verified cloud certifications, and freelance software delivery, now ready for a full-time role.
             </p>
           </div>
 
@@ -987,10 +1051,10 @@ export default function ThemeSoftBlue() {
               Value Proposition
             </span>
             <h2 className="font-display mt-3 text-3xl sm:text-4xl font-bold text-slate-900">
-              Engineering Capabilities &amp; Production Readiness.
+              What I bring to an engineering team.
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
-              Real-world systems delivery, certified cloud fundamentals, and transparent engineering documentation.
+              Working client software, verified cloud courses, and code you can inspect directly.
             </p>
           </div>
 
@@ -1040,10 +1104,10 @@ export default function ThemeSoftBlue() {
                 Get in Touch
               </span>
               <h2 className="font-display mt-3 text-3xl font-bold text-slate-900">
-                Let's build something dependable together.
+                Let's talk about backend or full-stack work.
               </h2>
               <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                Fresher and immediately available. Open to backend, cloud, and full-stack roles — happy to connect for opportunities or just a chat.
+                Open to full-time backend, full-stack, and cloud engineering roles. Happy to walk through any repository or architecture on a call.
               </p>
 
               <div className="mt-8 space-y-3">
@@ -1051,13 +1115,14 @@ export default function ThemeSoftBlue() {
                   <div className="flex items-center gap-3">
                     <Mail size={18} className="text-blue-600" />
                     <div>
-                      <p className="font-sans text-xs font-medium text-slate-500 uppercase tracking-wide">Email</p>
+                      <p className="font-sans text-xs font-medium text-slate-500">Email</p>
                       <a href={`mailto:${personalInfo.email}`} className="text-xs sm:text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors">
                         {personalInfo.email}
                       </a>
                     </div>
                   </div>
                   <button
+                    type="button"
                     onClick={() => handleCopy(personalInfo.email, 'email')}
                     className="btn-soft-outline !py-1 !px-2.5 !min-h-0 text-xs"
                     aria-label="Copy Email"
@@ -1069,7 +1134,7 @@ export default function ThemeSoftBlue() {
                 <div className="soft-blue-card p-4 bg-white flex items-center gap-3">
                   <MapPin size={18} className="text-blue-600" />
                   <div>
-                    <p className="font-sans text-xs font-medium text-slate-500 uppercase tracking-wide">Location</p>
+                    <p className="font-sans text-xs font-medium text-slate-500">Location</p>
                     <p className="text-xs sm:text-sm font-bold text-slate-900">{personalInfo.location}</p>
                   </div>
                 </div>
@@ -1078,7 +1143,7 @@ export default function ThemeSoftBlue() {
                   <div className="flex items-center gap-3">
                     <BookOpen size={18} className="text-blue-600" />
                     <div>
-                      <p className="font-sans text-xs font-medium text-slate-500 uppercase tracking-wide">Technical Blog</p>
+                      <p className="font-sans text-xs font-medium text-slate-500">Technical Blog</p>
                       <a
                         href={personalInfo.blog}
                         target="_blank"
@@ -1140,46 +1205,103 @@ export default function ThemeSoftBlue() {
                   Send a Direct Message
                 </h3>
                 {formSent && (
-                  <div className="mb-4 rounded-xl bg-blue-50 border border-blue-200 p-3 text-xs text-blue-800 font-semibold">
-                    ✓ Your mail client is opening with pre-filled message!
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="mb-4 rounded-xl bg-blue-50 border border-blue-200 p-3 text-xs text-blue-800 font-semibold flex items-center gap-2"
+                  >
+                    <Check size={15} className="text-blue-600 shrink-0" />
+                    <span>Your mail client is opening with the pre-filled message.</span>
                   </div>
                 )}
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+                      <label htmlFor="sb-contact-name" className="block text-xs font-semibold text-slate-700 mb-1">
+                        Your Name
+                      </label>
                       <input
-                        {...register('name', { required: true })}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white transition-colors"
+                        id="sb-contact-name"
+                        type="text"
+                        autoComplete="name"
+                        autoCapitalize="words"
+                        enterKeyHint="next"
+                        aria-invalid={errors.name ? 'true' : 'false'}
+                        aria-describedby={errors.name ? 'sb-contact-name-error' : undefined}
+                        {...register('name', { required: 'Please enter your name.' })}
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-500 focus:bg-white transition-colors"
                         placeholder="e.g. Hiring Manager"
                       />
+                      {errors.name && (
+                        <p id="sb-contact-name-error" role="alert" className="mt-1 text-xs text-rose-600">
+                          {errors.name.message}
+                        </p>
+                      )}
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1">Your Email</label>
+                      <label htmlFor="sb-contact-email" className="block text-xs font-semibold text-slate-700 mb-1">
+                        Your Email
+                      </label>
                       <input
+                        id="sb-contact-email"
                         type="email"
-                        {...register('email', { required: true })}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white transition-colors"
+                        inputMode="email"
+                        autoComplete="email"
+                        autoCorrect="off"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                        enterKeyHint="next"
+                        aria-invalid={errors.email ? 'true' : 'false'}
+                        aria-describedby={errors.email ? 'sb-contact-email-error' : undefined}
+                        {...register('email', {
+                          required: 'Please enter your email address.',
+                          pattern: {
+                            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                            message: 'Please enter a valid email address.',
+                          },
+                        })}
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-500 focus:bg-white transition-colors"
                         placeholder="name@company.com"
                       />
+                      {errors.email && (
+                        <p id="sb-contact-email-error" role="alert" className="mt-1 text-xs text-rose-600">
+                          {errors.email.message}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Subject</label>
+                    <label htmlFor="sb-contact-subject" className="block text-xs font-semibold text-slate-700 mb-1">
+                      Subject
+                    </label>
                     <input
+                      id="sb-contact-subject"
+                      type="text"
+                      enterKeyHint="next"
                       {...register('subject')}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white transition-colors"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-500 focus:bg-white transition-colors"
                       placeholder="Backend Engineer Role / Project Consultation"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Message</label>
+                    <label htmlFor="sb-contact-message" className="block text-xs font-semibold text-slate-700 mb-1">
+                      Message
+                    </label>
                     <textarea
+                      id="sb-contact-message"
                       rows={5}
-                      {...register('message', { required: true })}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 outline-none focus:border-blue-500 focus:bg-white transition-colors resize-none"
+                      enterKeyHint="done"
+                      aria-invalid={errors.message ? 'true' : 'false'}
+                      aria-describedby={errors.message ? 'sb-contact-message-error' : undefined}
+                      {...register('message', { required: 'Please enter a short message.' })}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:border-blue-500 focus:bg-white transition-colors resize-none"
                       placeholder="Share details regarding your team, stack, or project..."
                     />
+                    {errors.message && (
+                      <p id="sb-contact-message-error" role="alert" className="mt-1 text-xs text-rose-600">
+                        {errors.message.message}
+                      </p>
+                    )}
                   </div>
                   <button type="submit" className="btn-soft-blue w-full font-semibold !py-3">
                     <Send size={15} />
@@ -1191,13 +1313,22 @@ export default function ThemeSoftBlue() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-slate-50 py-8">
         <div className="section-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div className="flex items-center gap-3">
-            <p>&copy; {new Date().getFullYear()} Bhavesh Kapre &middot; Backend &amp; Cloud Engineer</p>
-            <span className="hidden sm:inline text-slate-300">&middot;</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <p>&copy; {new Date().getFullYear()} Bhavesh Kapre / Backend &amp; Full-Stack Developer</p>
+            <span className="hidden sm:inline text-slate-300">/</span>
+            <Link to="/resume" className="font-semibold text-slate-600 hover:text-blue-600 transition-colors">
+              Resume
+            </Link>
+            <span className="hidden sm:inline text-slate-300">/</span>
+            <Link to="/sitemap" className="font-semibold text-slate-600 hover:text-blue-600 transition-colors">
+              Sitemap
+            </Link>
+            <span className="hidden sm:inline text-slate-300">/</span>
             <a
               href={personalInfo.blog}
               target="_blank"
@@ -1220,14 +1351,12 @@ export default function ThemeSoftBlue() {
       </footer>
 
       {/* Modal View */}
-      <AnimatePresence>
-        {selectedProject && (
-          <SoftProjectModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
-        )}
-      </AnimatePresence>
+      {selectedProject && (
+        <SoftProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </div>
   );
 }

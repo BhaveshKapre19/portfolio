@@ -39,14 +39,14 @@ export default function AboutSection() {
             <span>Professional Background</span>
           </div>
           <h2 className="section-title">
-            Backend Engineer building resilient APIs, production POS systems, and AWS workloads.
+            Backend and full-stack developer building APIs and desktop tools.
           </h2>
           <p className="section-subtitle">
-            Designing reliable server-side architectures with Python, Django, MySQL, and automated AWS deployments.
+            Working with Python, Django, React, Next.js, MySQL, SQLite, and AWS.
           </p>
         </motion.div>
 
-        <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
           {/* Left Column: Photo & Key Focus Areas */}
           <motion.div
             className="bento-card overflow-hidden p-5 sm:p-6"
@@ -54,14 +54,13 @@ export default function AboutSection() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
           >
-            <div className="relative overflow-hidden rounded-xl border border-subtle bg-canvas-subtle">
+            <div className="relative mx-auto max-w-[300px] overflow-hidden rounded-xl border border-subtle bg-canvas-subtle">
               <img
                 src={profileImg}
                 alt="Bhavesh Kapre"
-                width="480"
-                height="540"
-                className="aspect-[4/4.5] w-full object-cover object-center filter contrast-[1.02]"
-                loading="lazy"
+                width="200"
+                height="200"
+                className="aspect-square w-full object-cover object-top filter contrast-[1.02]"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent p-4 pt-10">
                 <p className="font-display text-lg font-bold text-white">{personalInfo.name}</p>
@@ -95,10 +94,7 @@ export default function AboutSection() {
             transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
           >
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wide text-blue-400">
-                Summary &amp; Trajectory
-              </span>
-              <h3 className="font-display mt-1 text-2xl font-bold text-white">
+              <h3 className="font-display text-2xl font-bold text-white">
                 B.Tech Computer Science Engineer (2022)
               </h3>
               <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-slate-200 font-normal">
@@ -110,8 +106,8 @@ export default function AboutSection() {
             <div className="terminal-box p-4 sm:p-5">
               <div className="flex items-center gap-2 text-blue-300 mb-2">
                 <HeartHandshake size={18} />
-                <h4 className="text-sm font-bold uppercase tracking-wide text-white">
-                  Career Context &amp; Engineering Focus (2022 — Present)
+                <h4 className="text-sm font-bold text-white">
+                  Career Context &amp; Freelance Delivery (2022 - Present)
                 </h4>
               </div>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-300 font-normal">
@@ -121,9 +117,9 @@ export default function AboutSection() {
 
             {/* Engineering Principles */}
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-400 block mb-3">
-                Core Engineering Commitments
-              </span>
+              <h4 className="text-xs font-semibold text-slate-400 block mb-3">
+                How I approach backend work
+              </h4>
               <div className="grid sm:grid-cols-2 gap-3">
                 {aboutText.principles.map((principle) => (
                   <div

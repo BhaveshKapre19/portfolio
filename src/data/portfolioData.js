@@ -1,5 +1,13 @@
-import billerBanner from '../assets/projects/Biller/biller_banner.svg';
+import billerPos from '../assets/projects/Biller/biller_pos.png';
+import billerDashboard from '../assets/projects/Biller/biller_dashboard.png';
+import billerApiDocs from '../assets/projects/Biller/biller_api_docs.png';
 import billerArch from '../assets/projects/Biller/biller_arch.svg';
+import tePublic from '../assets/projects/TiquetesExpress/public_home.png';
+import teAdmin from '../assets/projects/TiquetesExpress/admin_dashboard.png';
+import archDashboard from '../assets/projects/ArchCRM/crm_dashboard.png';
+import archPipeline from '../assets/projects/ArchCRM/crm_pipeline.png';
+import tncSite from '../assets/projects/TheNextCollab/site_home.png';
+import tncCms from '../assets/projects/TheNextCollab/cms_dashboard.png';
 import bloggerAdminAddUser from '../assets/projects/Blogger/admin_add_user.png';
 import bloggerAdminCategoriesEdit from '../assets/projects/Blogger/admin_categories_edit.png';
 import bloggerAdminCategorieList from '../assets/projects/Blogger/admin_categorie_list.png';
@@ -31,50 +39,60 @@ export const navLinks = [
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
+  { label: 'Resume', to: '/resume' },
   { label: 'Blog', href: 'https://blog.bhaveshkapre.in', external: true },
 ];
 
 export const personalInfo = {
   name: 'Bhavesh Kapre',
-  role: 'Python Backend Developer',
+  role: 'Backend & Full-Stack Developer',
   titles: [
-    'Python & Django Developer',
-    'AWS & Cloud Certified',
-    'REST API & System Builder',
+    'Python & Django REST Developer',
+    'React, Next.js & Tauri Builder',
+    'AWS & Azure Certified',
     'Available for Full-Time Roles',
   ],
   introduction:
-    'I build server-side software with Python, Django, and MySQL, deploy applications on AWS, and write about backend architecture on my blog. I recently shipped Biller ERP—a desktop point-of-sale system with ESC/POS thermal printing for a retail business. I graduated with a B.Tech in Computer Science and am looking for my first full-time backend or cloud engineering position.',
+    'I build backend APIs with Python and Django, desktop billing software with Tauri and React, and web applications. I built Biller v2, a desktop POS and local-network ERP system for a retail store, and I write backend notes on my blog.',
   email: 'kapre1999@yahoo.com',
   location: 'Indore, Madhya Pradesh, India',
+  portfolio: 'https://bhaveshkapre.in',
+  portfolioDisplay: 'bhaveshkapre.in',
   github: 'https://github.com/BhaveshKapre19',
   githubUser: 'BhaveshKapre19',
   linkedin: 'https://linkedin.com/in/bhavesh-kapre-367139216',
   blog: 'https://blog.bhaveshkapre.in',
   blogDisplay: 'blog.bhaveshkapre.in',
-  resumeUrl: `${import.meta.env.BASE_URL}resume.docx`,
+  resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`,
+  resumeDocxUrl: `${import.meta.env.BASE_URL}resume.docx`,
   availability: 'Available immediately for full-time roles',
 };
 
 export const aboutText = {
-  summary: `I graduated in Computer Science & Engineering (B.Tech, 2022) with a focus on backend development, relational database design, and cloud deployments. My primary stack is Python (Django, Django REST Framework), MySQL, Linux, and AWS (EC2, S3, IAM). I also write about backend patterns and web architecture on my personal blog.`,
-  careerBreak: `After graduating in 2022, I paused formal job hunting to care for my mother during cancer treatment. During that period, I continued writing code daily: I earned cloud certifications from AWS, Microsoft, and Google, built an MVC web framework from scratch in PHP, and delivered a production desktop ERP system for a local retail business. With family responsibilities resolved, I am fully available and ready to contribute to an engineering team.`,
+  summary:
+    'I graduated with a B.Tech in Computer Science & Engineering in 2022 and focus on backend APIs, relational databases, and web and desktop applications. My stack includes Python, Django REST Framework, React, Next.js, SQLite, MySQL, PostgreSQL, Linux, and AWS (EC2, S3, IAM).',
+  careerBreak:
+    'After graduating in 2022, I paused full-time job applications to care for my mother during cancer treatment. During that time, I kept writing code, earned certificates from AWS, Microsoft, and Google, built web apps in PHP and Python, and built Biller v2 POS and ERP for a retail client. With family responsibilities settled, I am ready for a full-time engineering role.',
   principles: [
     {
       title: 'Explicit Endpoints & Validation',
-      description: 'REST APIs require strict request validation, consistent JSON response envelopes, and descriptive HTTP error codes.',
+      description:
+        'REST APIs need clear input validation, predictable JSON response shapes, and proper HTTP status codes.',
     },
     {
       title: 'Schema Discipline First',
-      description: 'I design relational tables with proper foreign keys, indexed query columns, and database integrity constraints before writing application queries.',
+      description:
+        'I design relational tables with foreign keys, indexes, and database constraints before writing application queries.',
     },
     {
-      title: 'Cloud With Minimal Footprint',
-      description: 'Practical deployment experience on Ubuntu EC2 with Nginx reverse proxying, IAM instance roles for credential-free S3 access, and tight security groups.',
+      title: 'Practical Cloud Setup',
+      description:
+        'Hands-on setup experience with Amazon EC2, Amazon S3, IAM roles, and Linux server administration.',
     },
     {
       title: 'Clear Technical Writing',
-      description: 'Documenting architectural trade-offs and backend concepts on my blog sharpens how I design systems and explain technical choices.',
+      description:
+        'Writing about database design and backend architecture on blog.bhaveshkapre.in keeps my decisions concrete and easy to review.',
     },
   ],
 };
@@ -82,56 +100,60 @@ export const aboutText = {
 export const skillCategories = [
   {
     title: 'Backend & APIs',
-    description: 'Server-side development, REST API design, and authentication',
+    description: 'Server-side logic, REST endpoints, and JWT authentication',
     skills: [
       { name: 'Python', level: 'Proficient' },
-      { name: 'Django', level: 'Intermediate' },
+      { name: 'Django 5 / 6', level: 'Intermediate' },
       { name: 'Django REST Framework', level: 'Intermediate' },
-      { name: 'RESTful API Design', level: 'Intermediate' },
-      { name: 'JWT Authentication', level: 'Intermediate' },
+      { name: 'SimpleJWT & RBAC', level: 'Intermediate' },
+      { name: 'OpenAPI / Swagger', level: 'Intermediate' },
       { name: 'PHP (Custom MVC)', level: 'Intermediate' },
     ],
   },
   {
-    title: 'Cloud & Infrastructure',
-    description: 'Cloud deployment, Linux operations, and server configuration',
+    title: 'Frontend & Desktop',
+    description: 'Client web applications and native desktop software',
     skills: [
-      { name: 'AWS EC2', level: 'Basic' },
-      { name: 'Amazon S3', level: 'Basic' },
+      { name: 'React 18 / 19', level: 'Intermediate' },
+      { name: 'Next.js 16 (App Router)', level: 'Intermediate' },
+      { name: 'Tauri v2 & Rust IPC', level: 'Intermediate' },
+      { name: 'Tailwind CSS', level: 'Intermediate' },
+      { name: 'Zustand & TanStack Query', level: 'Intermediate' },
+      { name: 'TypeScript', level: 'Basic' },
+    ],
+  },
+  {
+    title: 'Databases & Storage',
+    description: 'Relational schemas, multi-firm isolation, and media storage',
+    skills: [
+      { name: 'SQLite (WAL Mode)', level: 'Intermediate' },
+      { name: 'MySQL', level: 'Intermediate' },
+      { name: 'PostgreSQL', level: 'Basic' },
+      { name: 'Schema Design', level: 'Intermediate' },
+      { name: 'Cloudinary & S3', level: 'Basic' },
+    ],
+  },
+  {
+    title: 'Cloud & Infrastructure',
+    description: 'Cloud deployment, Linux servers, and proxy configuration',
+    skills: [
+      { name: 'AWS EC2 & S3', level: 'Basic' },
       { name: 'AWS IAM', level: 'Basic' },
+      { name: 'Microsoft Azure (AZ-900)', level: 'Basic' },
       { name: 'Linux / Ubuntu', level: 'Intermediate' },
       { name: 'Nginx', level: 'Basic' },
       { name: 'Docker', level: 'Basic' },
     ],
   },
   {
-    title: 'Databases',
-    description: 'Relational databases, schema design, and query writing',
-    skills: [
-      { name: 'MySQL', level: 'Intermediate' },
-      { name: 'SQLite', level: 'Intermediate' },
-      { name: 'Schema Design', level: 'Intermediate' },
-      { name: 'SQL Queries', level: 'Intermediate' },
-    ],
-  },
-  {
     title: 'Developer Tooling',
-    description: 'Version control, API testing, and workflow tools',
+    description: 'Version control, API verification, and automated tests',
     skills: [
       { name: 'Git & GitHub', level: 'Proficient' },
       { name: 'Postman', level: 'Intermediate' },
-      { name: 'VS Code', level: 'Proficient' },
+      { name: 'Vitest & Testing Library', level: 'Intermediate' },
+      { name: 'Django TestCase', level: 'Intermediate' },
       { name: 'Linux Shell', level: 'Intermediate' },
-    ],
-  },
-  {
-    title: 'Frontend (Basic)',
-    description: 'UI development for personal and freelancing projects',
-    skills: [
-      { name: 'HTML & CSS', level: 'Intermediate' },
-      { name: 'Tailwind CSS', level: 'Intermediate' },
-      { name: 'React (Basic)', level: 'Basic' },
-      { name: 'Bootstrap', level: 'Basic' },
     ],
   },
 ];
@@ -139,49 +161,125 @@ export const skillCategories = [
 export const projects = [
   {
     id: 'biller-erp',
-    title: 'Biller — Retail POS & ERP',
-    subtitle: 'Client Project — Desktop POS & Billing System',
-    category: 'Backend & Systems',
+    title: 'Biller v2 - Retail POS & ERP System',
+    subtitle: 'Freelance Client Project (Tauri v2 + React Frontend & Django 5.1 LAN Backend)',
+    category: 'Freelance & Client Systems',
     featured: true,
-    badge: 'Production Client Software',
-    tagline: 'A keyboard-driven desktop POS client and network ERP built for a local electronics retail business.',
+    badge: 'Freelance Client Software',
+    tagline:
+      'Keyboard-first desktop POS client in Tauri v2 and React backed by a Django 5.1 REST API with per-company SQLite WAL isolation.',
     description:
-      'An electronics retailer in my hometown needed an offline checkout system without recurring subscription costs. I engineered a desktop Point-of-Sale client using Tauri v2 and React, backed by a local Django 5.1 REST API with SQLite in WAL mode. The system controls raw 80mm and 58mm ESC/POS thermal printing over USB and serial interfaces, computes Indian GST splits (CGST/SGST/IGST), and manages customer credit ledgers.',
+      'Built for computer and electronics retail stores to run billing, GST calculations, inventory, and accounting on a local network. The Tauri v2 and React 18 frontend talks to a Django 5.1 and DRF backend, with a Rust rusqlite offline outbox queue when the server is unreachable.',
     highlights: [
-      'ESC/POS Thermal Printing: Streams raw byte commands for thermal receipt cutters, cash drawers, and A4 GST tax invoices.',
-      'GST Billing Engine: Calculates CGST, SGST, and IGST breakdowns with reverse tax extraction from gross retail prices.',
-      'Offline Reliability: Operates against local SQLite with WAL mode enabled so billing never stalls during internet outages.',
-      'Keyboard-Centric POS: Hotkey bindings (F2 Search, F4 Party, F5 Hold, F9 Resume, F10 Tender) for fast register throughput.',
-      'Multi-Terminal Support: Tracks distinct registers across the local network using custom X-Terminal-Id headers.',
+      'Server-Side GST Calculations: Computes CGST, SGST, and IGST splits in tax-inclusive and tax-exclusive modes, with round-off handling.',
+      'Multi-Firm Isolation: Routes each company to its own SQLite WAL database via X-Company-Id headers using a custom Django database router.',
+      'Offline & LAN Sync: Tracks registers via X-Terminal-Id, guards mutations with Idempotency-Key middleware, and queues offline bills in Rust SQLite.',
+      'Keyboard POS & PC Builds: Uses F2, F4, F5, F9, and F10 shortcuts for counter checkout and unpacks custom PC build BOM templates.',
+      'Invoicing & Rust Utilities: Builds A4 GST tax invoices and 80mm/58mm ESC/POS receipt payloads on the backend, with native PDF reveal and WhatsApp launch in Rust.',
     ],
     tech: [
       'Python',
+      'Django 5.1',
       'Django REST',
       'Tauri v2',
-      'React',
+      'React 18',
+      'Rust (rusqlite)',
+      'Zustand',
+      'TanStack Query',
       'SQLite WAL',
-      'Tailwind CSS',
     ],
-    image: billerBanner,
-    screenshots: [billerBanner, billerArch],
+    image: billerPos,
+    screenshots: [billerPos, billerDashboard, billerApiDocs, billerArch],
+  },
+  {
+    id: 'tiquetes-express',
+    hidden: true,
+    title: 'Tiquetes Express - Travel Agency Platform',
+    subtitle: 'Freelance Project (Next.js Public Site, React Admin Console & Django 6.1 API)',
+    category: 'Freelance & Client Systems',
+    featured: false,
+    badge: 'Full-Stack Freelance Delivery',
+    tagline:
+      'Bilingual travel agency website, operations admin panel, and Django REST backend for a Colombian flight advisory business.',
+    description:
+      'Delivered a three-part web platform for Tiquetes Express. The public site runs on Next.js 16 with English and Spanish routing, destination and airport guides, airline fare comparisons, and a multi-step flight quote form. A separate React 18 admin console and Django 6.1 DRF backend manage quote leads, content, legal notices, and staff roles.',
+    highlights: [
+      'Bilingual Next.js Frontend: Uses App Router and next-intl for English and Spanish pages, JSON-LD structured data, and dynamic XML sitemaps.',
+      'Operations Admin Console: React 18 and Vite panel for reviewing quote leads, dispatching WhatsApp replies, editing destinations/FAQs, and exporting JSON snapshots.',
+      'Django 6.1 REST API: Implements SimpleJWT authentication, role-based permissions, Cloudinary media uploads, and management seed commands.',
+    ],
+    tech: [
+      'Next.js 16',
+      'next-intl',
+      'React 18',
+      'Vite',
+      'Django 6.1',
+      'Django REST',
+      'SimpleJWT',
+      'PostgreSQL',
+      'Cloudinary',
+    ],
+    image: tePublic,
+    screenshots: [tePublic, teAdmin],
+  },
+  {
+    id: 'archstudio-crm',
+    hidden: true,
+    title: 'ArchStudio CRM - Architecture Practice App',
+    subtitle: 'Freelance Project (React 19 CRM & Practice Operations)',
+    category: 'Freelance & Client Systems',
+    featured: false,
+    badge: 'Freelance Web Application',
+    tagline:
+      'A 15-screen CRM web application for architectural and interior studios covering leads, Kanban pipelines, quotations, and drawings.',
+    description:
+      'Built a white-label CRM template tailored for architecture and interior design practices. It tracks client enquiries from intake through Kanban stages, follow-ups, design milestones, fee quotations with Indian GST, payment receipts, and builder plot layouts, backed by an Axios JWT client with a built-in local demo mode.',
+    highlights: [
+      'Lead & Kanban Pipeline: Drag-and-drop stage board across Enquiry, Meeting, Proposal, Negotiation, Won, and Lost with call and WhatsApp quick actions.',
+      'Quotation & Payment Tracking: Supports per-square-foot, lump-sum, and stage-wise quotations with optional 18% GST and milestone payment logs.',
+      'DWG & Document Viewer: Groups drawings, agreements, and approvals with version tags and interactive pan/zoom inspection.',
+    ],
+    tech: ['React 19', 'Vite 6', 'React Router v7', 'Axios', 'Django REST Integration', 'CSS Tokens'],
+    image: archDashboard,
+    screenshots: [archDashboard, archPipeline],
+  },
+  {
+    id: 'thenextcollab-cms',
+    hidden: true,
+    title: 'TheNextCollab & Creator CMS',
+    subtitle: 'Freelance Project (Next.js 16 Brand Site & React 19 Workspace CMS)',
+    category: 'Freelance & Client Systems',
+    featured: false,
+    badge: 'Freelance Site & CMS',
+    tagline:
+      'Personal brand website in Next.js 16 and TypeScript paired with a React 19 workspace CMS for case studies and brand leads.',
+    description:
+      'Built a two-app system for a digital creator and brand strategist. The public site presents services, case studies, a media kit, and a project inquiry form in Next.js 16 and Tailwind CSS v4. The companion CMS provides an admin workspace with a command palette, lead follow-up queue, Kanban board, page editors, and SEO controls.',
+    highlights: [
+      'Next.js 16 Public Site: TypeScript App Router pages for services, case study breakdowns, media kit, and contact workflows with reduced-motion support.',
+      'Workspace CMS & Lead CRM: React 19 admin tool with Ctrl+K command palette, overdue lead alerts, case study editor, and media library.',
+    ],
+    tech: ['Next.js 16', 'TypeScript', 'React 19', 'Vite', 'Tailwind CSS v4', 'Framer Motion'],
+    image: tncSite,
+    screenshots: [tncSite, tncCms],
   },
   {
     id: 'php-mvc',
-    title: 'Custom PHP MVC Framework',
-    subtitle: 'Modular Web Framework from Scratch',
+    title: 'MTB - Custom PHP MVC Blog',
+    subtitle: 'Custom PHP MVC Framework & Blog Application',
     category: 'Backend & APIs',
     featured: false,
-    badge: 'Framework Architecture',
-    tagline: 'A lightweight PHP MVC framework engineered from ground zero without third-party frameworks like Laravel.',
+    badge: 'MVC Architecture',
+    tagline:
+      'A blog application built with a custom PHP MVC structure without third-party frameworks.',
     description:
-      'To deeply understand framework internals, I built an MVC web engine in pure PHP. It implements front-controller routing with regex path matching, base controller and active record abstractions, connection pooling via PDO, prepared statements to eliminate SQL injection, and a view rendering system. It powers the Technical Blogging CMS.',
+      'Built a custom PHP MVC blog application (MTB - My Technical Blog) with routing, controllers, models, and view templates. It includes user authentication, post CRUD, categories, comments, newsletter subscriptions, and an indexed MySQL schema.',
     highlights: [
-      'Front-Controller Dispatcher: Regex URL router matching routes and passing parameters to target controller methods.',
-      'Security Core: Prepared PDO statements, CSRF token validation, and automated request payload sanitization.',
-      'Template Engine: Custom view loader isolating presentation markup from application logic.',
-      'Reusable Foundation: Serves as the core engine powering the multi-user Technical Blogging CMS.',
+      'Custom MVC Structure: Separates routing, controllers, data models, and view templates in PHP.',
+      'Security Basics: Uses prepared statements, password hashing, and CSRF protection.',
+      'Blog Workflows: Handles authentication, categories, comments, and newsletter subscriptions.',
     ],
-    tech: ['PHP', 'MVC Architecture', 'MySQL', 'Object-Oriented Design', 'Apache / Nginx'],
+    tech: ['PHP', 'MySQL', 'MVC Architecture', 'HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/BhaveshKapre19/Custom-PHP-MVC-Framework',
     image: mvcDirStructure,
     screenshots: [
@@ -198,20 +296,20 @@ export const projects = [
   {
     id: 'blogging-cms',
     title: 'Technical Blogging CMS',
-    subtitle: 'Publishing Platform & Live Blog at blog.bhaveshkapre.in',
+    subtitle: 'Core PHP + MySQL CMS & Live Blog at blog.bhaveshkapre.in',
     category: 'Backend & APIs',
     featured: false,
     badge: 'CMS & Live Blog',
-    tagline: 'A multi-user technical publishing CMS built on the custom PHP MVC framework, paired with my live blog at blog.bhaveshkapre.in.',
+    tagline:
+      'A multi-user blogging CMS built from scratch with Core PHP and MySQL, alongside my blog at blog.bhaveshkapre.in.',
     description:
-      'A publishing platform built on top of my custom PHP MVC framework. It features role-based access control (Admin, Author, Subscriber), administrative dashboards, draft previewing, category taxonomies, and comment moderation on an indexed MySQL database. I also run my active technical blog on blog.bhaveshkapre.in to share practical backend and cloud deployment write-ups.',
+      'Built a content management system using Core PHP, MySQL, and PDO. It includes an admin dashboard, post creation and editing with header image uploads, categories, user management, comments, and subscriber management. I also write technical notes at blog.bhaveshkapre.in.',
     highlights: [
-      'Role-Based Permissions: Session-backed authorization distinguishing administrator actions from content authors.',
-      'Relational Database Design: Normalized MySQL schema with indexes on categories, tags, and post slugs.',
-      'Live Technical Writing: Active blog at blog.bhaveshkapre.in discussing real engineering implementations.',
-      'Drafting & Moderation: Full workflow from author draft creation to administrative review and publication.',
+      'Admin Dashboard: Manage posts, categories, users, comments, and subscribers from one panel.',
+      'PDO Database Layer: Uses PHP PDO and MySQL for post storage and queries.',
+      'Live Technical Blog: Write backend and server notes at blog.bhaveshkapre.in.',
     ],
-    tech: ['PHP', 'MySQL', 'Custom MVC', 'Bootstrap', 'JavaScript', 'HTML5/CSS3'],
+    tech: ['Core PHP', 'MySQL', 'PDO', 'HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/BhaveshKapre19/Blogging-CMS',
     liveUrl: 'https://blog.bhaveshkapre.in',
     image: bloggerBlogHome,
@@ -233,56 +331,57 @@ export const projects = [
   {
     id: 'aws-cloud-infra',
     title: 'AWS Cloud Storage Deployment',
-    subtitle: 'Production-Style Cloud Storage on EC2 & S3',
+    subtitle: 'FileCloud Setup on Amazon EC2 & S3',
     category: 'Cloud & DevOps',
     featured: false,
     badge: 'Cloud Infrastructure',
-    tagline: 'Deployed a self-hosted cloud storage platform on AWS EC2 with Amazon S3 object storage and IAM instance role authentication.',
+    tagline:
+      'Deployed FileCloud on Amazon EC2 using the official AMI, integrated with Amazon S3 storage and IAM roles.',
     description:
-      'Configured and deployed a self-hosted file management system on an Amazon EC2 Ubuntu instance. Used AWS IAM instance profile roles for credential-free S3 bucket operations, configured Nginx as a reverse proxy with SSL termination, and established security group rules and UFW firewall boundaries.',
+      'Deployed FileCloud on Amazon EC2 using the official AMI and connected Amazon S3 for file storage. Configured IAM roles so the EC2 instance communicates with S3 without embedding static access keys on disk.',
     highlights: [
-      'Credential-Free S3 Access: Attached EC2 instance profile IAM roles so no AWS access keys are stored on the server.',
-      'Reverse Proxy & Security: Configured Nginx proxy passes, connection limits, and strict UFW firewall policies.',
-      'Linux Server Operations: System administration including systemd services, automated backup tasks, and log rotation.',
+      'EC2 AMI Setup: Launched and configured FileCloud on Amazon EC2.',
+      'S3 & IAM Integration: Connected Amazon S3 storage using IAM instance roles.',
     ],
-    tech: ['AWS EC2', 'Amazon S3', 'AWS IAM', 'Linux / Ubuntu', 'Nginx', 'VPC Networking'],
+    tech: ['AWS EC2', 'Amazon S3', 'AWS IAM', 'Cloud Computing'],
     image: cloudBanner,
     screenshots: [cloudBanner],
   },
   {
     id: 'stock-prediction',
     title: 'Stock Price Prediction Dashboard',
-    subtitle: 'Time-Series Forecasting with LSTM & Plotly Dash',
+    subtitle: 'Python Machine Learning + Plotly Dash',
     category: 'Machine Learning',
     featured: false,
     badge: 'Machine Learning & UI',
-    tagline: 'Time-series forecasting pipeline using TensorFlow LSTM neural networks paired with an interactive Plotly Dash financial dashboard.',
+    tagline:
+      'Machine learning models in Python for stock price prediction paired with a Plotly Dash dashboard.',
     description:
-      'Engineered a machine learning pipeline to forecast stock price trends from historical market data. Built time-series data preprocessing routines using Pandas and NumPy, trained an LSTM recurrent neural network on rolling sequence windows, and visualized model outputs against key technical indicators (moving averages, volatility) in Plotly Dash.',
+      'Built machine learning models in Python to predict stock prices for companies such as Google, Facebook, and Apple, paired with an interactive Plotly Dash dashboard to inspect trends and predictions.',
     highlights: [
-      'LSTM Recurrent Neural Network: Trained on rolling historical windows of stock closing prices.',
-      'Feature Engineering: Computed technical indicators (Simple & Exponential Moving Averages, RSI volatility bands).',
-      'Plotly Dash Interface: Interactive dashboard allowing users to select tickers and compare forecasts against historical trends.',
+      'Data & Model Pipeline: Preprocessed historical stock data and trained Python prediction models.',
+      'Plotly Dash Interface: Built interactive charts to inspect predictions across selected companies.',
     ],
-    tech: ['Python', 'TensorFlow', 'Plotly Dash', 'Pandas', 'NumPy', 'LSTM'],
+    tech: ['Python', 'Machine Learning', 'Dash', 'Plotly', 'Pandas'],
     image: stockBanner,
     screenshots: [stockBanner],
   },
   {
     id: 'covid-chatbot',
-    title: 'COVID-19 Statistics Desktop Client',
-    subtitle: 'Desktop REST API Client with Tkinter Interface',
+    title: 'COVID-19 Q&A Chatbot',
+    subtitle: 'TensorFlow + NLTK Intent Classifier with Tkinter GUI',
     category: 'Backend & APIs',
     featured: false,
-    badge: 'API Integration',
-    tagline: 'Desktop Python client consuming public REST APIs with query caching and Tkinter interface.',
+    badge: 'Python & NLP',
+    tagline:
+      'Desktop Python chatbot trained with TensorFlow, Keras, and NLTK behind a Tkinter window.',
     description:
-      'Built a desktop client in Python that interfaces with public COVID-19 REST APIs to query global and country-specific statistics. Implemented in-memory response caching to prevent rate-limiting, handled network timeouts cleanly, and created a responsive Tkinter GUI.',
+      'Built a desktop Q&A chatbot in Python using TensorFlow, Keras, and NLTK to tokenize, lemmatize, and classify user questions from a JSON intents dataset inside a Tkinter GUI (97% training accuracy over 200 epochs).',
     highlights: [
-      'REST API Integration: Consumes public JSON endpoints with in-memory caching and response error handling.',
-      'Desktop Interface: Tkinter UI providing search filtering, clean status displays, and network failure fallbacks.',
+      'NLP & Neural Model: Tokenizes and lemmatizes text with NLTK before running TensorFlow/Keras intent classification.',
+      'Desktop GUI: Simple Tkinter window for asking questions and viewing replies.',
     ],
-    tech: ['Python', 'Tkinter', 'REST API', 'JSON', 'HTTP Requests'],
+    tech: ['Python', 'TensorFlow', 'Keras', 'NLTK', 'NumPy', 'Tkinter'],
     github: 'https://github.com/BhaveshKapre19/COVID-19-Q-A-Chatbot',
     image: qaGui,
     screenshots: [qaGui, qaDirStructure],
@@ -305,7 +404,8 @@ export const certifications = [
     date: '2023',
     grade: 'Official Credential',
     category: 'Cloud',
-    verificationUrl: 'https://learn.microsoft.com/api/credentials/share/en-us/BhaveshKapre-8387/DB29DAE779A11A51?sharingId=1CB7FEFA2F4E1F4A',
+    verificationUrl:
+      'https://learn.microsoft.com/api/credentials/share/en-us/BhaveshKapre-8387/DB29DAE779A11A51?sharingId=1CB7FEFA2F4E1F4A',
     skillsCovered: ['Cloud Concepts', 'Azure Architecture', 'Governance & Compliance', 'Security'],
   },
   {
@@ -347,58 +447,66 @@ export const certifications = [
 
 export const timeline = [
   {
-    period: '2016 — 2019',
+    period: '2016 - 2019',
     title: 'Diploma in Computer Science & Engineering',
     institution: 'Thakur Shivkumarsingh Memorial Polytechnic College',
     grade: 'CGPA 7.3 / 10',
     type: 'education',
-    details: 'Foundation in computing, C/C++, data structures, computer networks, and operating system fundamentals.',
+    details: 'Studied programming basics in C/C++, data structures, computer networks, and operating systems.',
   },
   {
-    period: '2019 — 2022',
-    title: 'Bachelor of Technology (B.Tech) — Computer Science & Engineering',
+    period: '2019 - 2022',
+    title: 'Bachelor of Technology (B.Tech) in Computer Science & Engineering',
     institution: 'Shivajirao Kadam Institute of Technology and Management, Indore',
     grade: 'CGPA 7.5 / 10',
     type: 'education',
-    details: 'Studied Software Engineering, Database Management Systems, Distributed Computing, and Web Engineering.',
+    details: 'Coursework in Software Engineering, Database Management Systems, Distributed Computing, and Web Engineering.',
   },
   {
-    period: '2022 — 2026',
-    title: 'Personal Break & Independent Learning',
-    institution: 'Self-directed learning, project building & family support',
-    grade: 'AWS + Azure + Google Certified',
+    period: '2022 - 2026',
+    title: 'Family Care, Certifications & Freelance Delivery',
+    institution: 'Independent client projects and self-directed study',
+    grade: 'AWS, Azure & Google Certified',
     type: 'growth',
-    details: 'Took time off to support family. During this period, I stayed technically active — earned AWS, Azure, and Google Cloud certifications, built personal projects, and completed one freelancing project (Biller ERP).',
+    details:
+      'Paused full-time job hunting to support my mother during cancer treatment. Stayed active by earning AWS, Azure, and Google certifications, building personal backend projects, and delivering freelance software including Biller v2 POS and ERP.',
   },
   {
-    period: '2026 — Present',
-    title: 'Actively Seeking First Full-Time Role',
-    institution: 'Open to backend, cloud, and full-stack opportunities',
+    period: '2026 - Present',
+    title: 'Seeking Full-Time Software Engineering Role',
+    institution: 'Open to backend, full-stack, and cloud teams',
     grade: 'Immediate Joiner',
     type: 'career',
-    details: 'Fresher ready to join a team, contribute backend code, and grow quickly. Available immediately for full-time positions.',
+    details:
+      'Available immediately for full-time Python/Django backend, full-stack React/Next.js, or cloud engineering roles.',
   },
 ];
 
 export const whyHireCards = [
   {
-    title: 'Shipped Production Client Software',
-    description: 'Designed and deployed a local network POS and billing system (Biller ERP) for a paying retail business, supporting hardware printing and Indian GST calculation.',
-    tag: 'Production Delivery',
+    title: 'Client POS & ERP Delivery',
+    description:
+      'Built Biller v2, a desktop POS and local-network ERP system with Tauri v2, React, Rust SQLite offline sync, and Django REST.',
+    tag: 'Client Delivery',
   },
   {
-    title: 'Framework & API Engineering',
-    description: 'Built a modular MVC web framework from scratch in PHP and developed REST APIs in Django with JWT authentication, relational schemas, and SQLite/MySQL.',
+    title: 'Backend & API Work',
+    description:
+      'Built REST APIs with Django, Django REST Framework, SimpleJWT auth, per-company SQLite routing, and idempotency middleware.',
     tag: 'Backend Core',
   },
   {
-    title: 'Verified Cloud Competence',
-    description: 'Earned AWS Cloud Technical Essentials (95.51%), Microsoft Azure AZ-900, and Google IT Support certificates, backed by real EC2 and S3 deployment work.',
+    title: 'Cloud Coursework & EC2 Setup',
+    description:
+      'Completed AWS Cloud Technical Essentials (95.51%), Microsoft Azure AZ-900, and Google IT Support certificates, plus EC2 and S3 setup work.',
     tag: 'Cloud Infrastructure',
   },
   {
-    title: 'Technical Writer & Communicator',
-    description: 'Regularly documents backend architecture patterns, database design, and server setups on blog.bhaveshkapre.in, demonstrating clear technical communication.',
+    title: 'Technical Writing',
+    description:
+      'Publish architecture and backend notes at blog.bhaveshkapre.in and maintain documentation across my project repositories.',
     tag: 'Technical Writing',
   },
 ];
+
+export const visibleProjects = projects.filter((p) => !p.hidden);

@@ -65,6 +65,7 @@
 
   /* Soft Blue theme tokens */
   --color-sb-bg: #fafbff;
+  --color-sb-bg-translucent: rgba(250, 251, 255, 0.95);
   --color-sb-surface: #ffffff;
   --color-sb-border: #dde3f0;
   --color-sb-primary: #3b82f6;
@@ -77,6 +78,10 @@
   --color-sb-radial: rgba(59, 130, 246, 0.06);
   --color-sb-radial-coral: rgba(59, 130, 246, 0.03);
   --shadow-sb-button: 0 4px 14px rgba(59, 130, 246, 0.25);
+  --color-print-bg: #ffffff;
+  --color-print-text: #0f172a;
+  --color-print-muted: #334155;
+  --color-print-accent: #1d4ed8;
 }
 
 @theme {
@@ -396,6 +401,44 @@ h1,
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 }
 
+/* Modern Web Guidance: Visually hidden & skip-link utilities */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.65rem 1.1rem;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font: 600 0.875rem var(--font-body);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Modern Web Guidance: Native modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 /* FL-09 Reduced motion override */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -524,4 +567,55 @@ h1,
   color: var(--color-sb-primary);
   background: var(--color-sb-bg);
   transform: translateY(-1px);
+}
+
+.bg-sb-canvas {
+  background-color: var(--color-sb-bg);
+}
+
+.bg-sb-header {
+  background-color: var(--color-sb-bg-translucent);
+}
+
+/* FN-10 Print Stylesheet */
+@media print {
+  html,
+  body {
+    background: var(--color-print-bg) !important;
+    background-image: none !important;
+    color: var(--color-print-text) !important;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  .resume-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    background: var(--color-print-bg) !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .resume-heading {
+    color: var(--color-print-text) !important;
+    border-color: var(--color-sb-border) !important;
+  }
+
+  .resume-body {
+    color: var(--color-print-text) !important;
+  }
+
+  .resume-muted {
+    color: var(--color-print-muted) !important;
+  }
+
+  .resume-accent {
+    color: var(--color-print-accent) !important;
+  }
+
+  .resume-item {
+    break-inside: avoid;
+  }
 }
